@@ -1,12 +1,41 @@
 # Stylesheet and Script Path Audit
 
-Generated from every HTML page in this repository. Local paths are URL-decoded and checked against each directory entry with exact capitalization. External URLs are marked external; inline scripts have no separate file path.
+Historical audit from before the linked week folders were moved under `public/`.
+Local paths were URL-decoded and checked against each directory entry with exact
+capitalization. External URLs were marked external; inline scripts have no
+separate file path.
 
 ## Summary
 
 - HTML pages checked: 125
 - Stylesheet and script tag instances: 311
 - Missing or incorrectly capitalized local paths after fixes: 0
+
+## Current published week URLs
+
+The portfolio's week projects are published from `public/`; the app prefixes each
+relative project path with Vite's `BASE_URL`. The old paths below were the values
+used by the portfolio before this migration. All listed destination files exist
+in the production build. React/Vite subprojects are built by the Pages workflow.
+
+| Week | Old URL/path | New published URL path | Missing folder/file |
+|---|---|---|---|
+| 2 | `Web week 2.2/week2.html` | `week-2/week2.html` | None |
+| 3 | `Web week 3.1/index.html` | `week-3/index.html` | None |
+| 4 | `Web week 4/index.html` | `week-4/index.html` | None |
+| 5 | `Web week 5/index.html` | `week-5/index.html` | None |
+| 6 | `Web week 6/1-joke-fetcher.html`; `Web week 6/2-posts-viewer.html`; `Web week 6/3-weather-app.html`; `Web week 6/4-random-users.html`; `Web week 6/5-pokedex.html`; `Web week 6/6-country-explorer.html` | `week-6/1-joke-fetcher.html`; `week-6/2-posts-viewer.html`; `week-6/3-weather-app.html`; `week-6/4-random-users.html`; `week-6/5-pokedex.html`; `week-6/6-country-explorer.html` | None |
+| 7 | `Web week 7/Book finder.html` | `week-7/Book finder.html` | None |
+| 8 | `Web week 8/contact.html`; `Web week 8/registration.html` | `week-8/contact.html`; `week-8/registration.html` | None |
+| 9 | `Web week 9/Web week 9.pdf` | `week-9/Web week 9.pdf` | None |
+| 9.2 | `Web week 9.2/index.html` | `week-9-2/index.html` | None |
+| 10.1 | `Web week 10_1/webpro-w9/index.html` | `week-10-1/webpro-w9/index.html` | None |
+| 10.2 | `Web 10_2/portfolio-main/index.html` | `week-10-2/portfolio-main/dist/index.html` | None; production output is built in CI |
+| 11.1 | `https://ahmad02072006.github.io/course-catalog-app/`; `https://ahmad02072006.github.io/portfolio-gallery/`; `https://ahmad02072006.github.io/task11/` | `week-11-1/course-catalog-app/dist/index.html`; `week-11-1/portfolio-gallery/dist/index.html`; `week-11-1/task11/dist/index.html` | None; production outputs are built in CI |
+| 11.2 | `https://ahmad02072006.github.io/week11-react/` | `week-11-2/week11-react/dist/index.html` | None; production output is built in CI |
+| 12.1 | `https://ahmad02072006.github.io/week12-react/` | `week-12-1/week12-react/dist/index.html` | None; production output is built in CI |
+| 12.2 | `Web week 12_2/dist/index.html` | `week-12-2/dist/index.html` | None |
+| 13.1 | `Web week 13_1/index.html` | `week-13-1/index.html` | None |
 
 ## Page-by-page inventory
 

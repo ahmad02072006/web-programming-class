@@ -6,7 +6,9 @@ export const weeks = [
     description: "Explore headings, navigation, skills, recipes, favorites, and a personal contact section.",
     category: "HTML-CSS",
     tags: ["HTML", "Semantic markup"],
-    links: [{ label: "Open Week 2: personal HTML page", href: "Web week 2.2/week2.html" }]
+    learned: ["Structure a page with semantic HTML", "Organize headings, lists, and navigation", "Present personal information accessibly"],
+    code: '<main>\n  <h1>My personal page</h1>\n  <nav aria-label="Main navigation">...</nav>\n</main>',
+    links: [{ label: "Personal HTML page", href: "week-2/week2.html" }]
   },
   {
     id: "week-3",
@@ -15,7 +17,9 @@ export const weeks = [
     description: "Make profile pages, navigation, images, recipes, and favorites through eight assignments.",
     category: "HTML-CSS",
     tags: ["HTML", "CSS"],
-    links: [{ label: "Open Week 3: page and style assignments", href: "Web week 3.1/index.html" }]
+    learned: ["Build multi-section pages with HTML", "Style layouts with CSS", "Link assignments together with navigation"],
+    code: 'nav a {\n  color: #2b4fa3;\n  text-decoration: none;\n}',
+    links: [{ label: "Page and style assignments", href: "week-3/index.html" }]
   },
   {
     id: "week-4",
@@ -24,7 +28,9 @@ export const weeks = [
     description: "Explore the DOM, handle events, and build six small interactive exercises.",
     category: "HTML-CSS",
     tags: ["JavaScript", "DOM"],
-    links: [{ label: "Open Week 4: JavaScript exercises", href: "Web week 4/index.html" }]
+    learned: ["Select and update DOM elements", "Respond to user events", "Create and remove elements with JavaScript"],
+    code: 'button.addEventListener("click", () => {\n  message.textContent = "Hello!";\n});',
+    links: [{ label: "JavaScript exercises", href: "week-4/index.html" }]
   },
   {
     id: "week-5",
@@ -33,7 +39,9 @@ export const weeks = [
     description: "Turn conditions and loops into a grade checker and a working counter.",
     category: "HTML-CSS",
     tags: ["JavaScript", "Logic"],
-    links: [{ label: "Open Week 5: logic exercises", href: "Web week 5/index.html" }]
+    learned: ["Choose actions with conditional logic", "Repeat work with loops", "Update the page from user input"],
+    code: 'if (score >= passingScore) {\n  result.textContent = "Passed";\n}',
+    links: [{ label: "Logic exercises", href: "week-5/index.html" }]
   },
   {
     id: "week-6",
@@ -42,13 +50,15 @@ export const weeks = [
     description: "Fetch jokes, posts, weather, people, Pokémon, and country details.",
     category: "HTML-CSS",
     tags: ["JavaScript", "APIs"],
+    learned: ["Request data from web APIs", "Show loading and error states", "Render fetched data in the interface"],
+    code: 'const response = await fetch(apiUrl);\nconst data = await response.json();',
     links: [
-      { label: "Open Week 6: Joke Fetcher", href: "Web week 6/1-joke-fetcher.html" },
-      { label: "Open Week 6: Posts Viewer", href: "Web week 6/2-posts-viewer.html" },
-      { label: "Open Week 6: Weather App", href: "Web week 6/3-weather-app.html" },
-      { label: "Open Week 6: Random Users", href: "Web week 6/4-random-users.html" },
-      { label: "Open Week 6: Pokédex", href: "Web week 6/5-pokedex.html" },
-      { label: "Open Week 6: Country Explorer", href: "Web week 6/6-country-explorer.html" }
+      { label: "Joke Fetcher", href: "week-6/1-joke-fetcher.html" },
+      { label: "Posts Viewer", href: "week-6/2-posts-viewer.html" },
+      { label: "Weather App", href: "week-6/3-weather-app.html" },
+      { label: "Random Users", href: "week-6/4-random-users.html" },
+      { label: "Pokédex", href: "week-6/5-pokedex.html" },
+      { label: "Country Explorer", href: "week-6/6-country-explorer.html" }
     ]
   },
   {
@@ -58,7 +68,9 @@ export const weeks = [
     description: "Search a book collection and gather promising titles on a reading shelf.",
     category: "HTML-CSS",
     tags: ["JavaScript", "Search"],
-    links: [{ label: "Open Week 7: Book Finder", href: "Web week 7/Book finder.html" }]
+    learned: ["Filter a collection from a search query", "Work with text input events", "Present matching results clearly"],
+    code: 'const matches = books.filter((book) =>\n  book.title.toLowerCase().includes(query.toLowerCase())\n);',
+    links: [{ label: "Book Finder", href: "week-7/Book finder.html" }]
   },
   {
     id: "week-8",
@@ -67,9 +79,11 @@ export const weeks = [
     description: "Build contact and registration forms with clear fields and validation.",
     category: "Forms",
     tags: ["Forms", "Validation"],
+    learned: ["Use labels and appropriate input types", "Validate required information", "Build accessible registration flows"],
+    code: '<label htmlFor="email">Email address</label>\n<input id="email" type="email" required />',
     links: [
-      { label: "Open Week 8: Contact form", href: "Web week 8/contact.html" },
-      { label: "Open Week 8: Student registration", href: "Web week 8/registration.html" }
+      { label: "Contact form", href: "week-8/contact.html" },
+      { label: "Student registration", href: "week-8/registration.html" }
     ]
   },
   {
@@ -79,7 +93,9 @@ export const weeks = [
     description: "Open the saved Week 9 course document in its original PDF format.",
     category: "HTML-CSS",
     tags: ["Course notes", "PDF"],
-    links: [{ label: "Read the Week 9 course PDF", href: "Web week 9/Web week 9.pdf" }]
+    learned: ["Review course concepts in the original notes", "Navigate a PDF document", "Keep reference material available alongside projects"],
+    code: "",
+    links: [{ label: "Week 9 course PDF", href: "week-9/Web week 9.pdf" }]
   },
   {
     id: "week-9-2",
@@ -88,7 +104,9 @@ export const weeks = [
     description: "Compare Lighthouse performance scores before and after optimization.",
     category: "HTML-CSS",
     tags: ["Performance", "Lighthouse"],
-    links: [{ label: "Open Week 9.2: performance project", href: "Web week 9.2/index.html" }]
+    learned: ["Measure page performance with Lighthouse", "Compare before-and-after results", "Identify opportunities to improve web pages"],
+    code: 'const pageMetrics = {\n  performance: "Lighthouse report",\n  improvements: ["..."]\n};',
+    links: [{ label: "Performance project", href: "week-9-2/index.html" }]
   },
   {
     id: "week-10-1",
@@ -97,7 +115,9 @@ export const weeks = [
     description: "Explore a personal portfolio with an introduction, skills, projects, and contact details.",
     category: "HTML-CSS",
     tags: ["Portfolio", "HTML", "CSS"],
-    links: [{ label: "Open Week 10.1: personal portfolio", href: "Web week 10_1/webpro-w9/index.html" }]
+    learned: ["Introduce a personal brand through a portfolio", "Organize project and contact sections", "Use responsive visual styling"],
+    code: '<section id="projects" aria-labelledby="projects-title">\n  <h2 id="projects-title">Selected work</h2>\n</section>',
+    links: [{ label: "Personal portfolio", href: "week-10-1/webpro-w9/index.html" }]
   },
   {
     id: "week-10-2",
@@ -106,7 +126,9 @@ export const weeks = [
     description: "A portfolio presenting interests in computer engineering, AI, data science, and software development.",
     category: "HTML-CSS",
     tags: ["Portfolio", "AI", "Data science"],
-    links: [{ label: "Open Week 10.2: computer engineering portfolio", href: "Web 10_2/portfolio-main/index.html" }]
+    learned: ["Present technical interests and projects", "Structure a portfolio for clear navigation", "Apply reusable styles across a multi-section page"],
+    code: 'const interests = ["Computer Engineering", "AI", "Data Science"];\ninterests.map((interest) => <span key={interest}>{interest}</span>);',
+    links: [{ label: "Computer engineering portfolio", href: "week-10-2/portfolio-main/dist/index.html" }]
   },
   {
     id: "week-11-1",
@@ -115,10 +137,12 @@ export const weeks = [
     description: "Browse a course catalog, portfolio gallery, and component practice app.",
     category: "React",
     tags: ["React", "Projects"],
+    learned: ["Compose interfaces from React components", "Render collections with stable keys", "Separate features into reusable project modules"],
+    code: '{projects.map((project) => (\n  <ProjectCard key={project.id} project={project} />\n))}',
     links: [
-      { label: "Open Week 11.1: Course Catalog", href: "https://ahmad02072006.github.io/course-catalog-app/" },
-      { label: "Open Week 11.1: Portfolio Gallery", href: "https://ahmad02072006.github.io/portfolio-gallery/" },
-      { label: "Open Week 11.1: Task 11", href: "https://ahmad02072006.github.io/task11/" }
+      { label: "Course Catalog", href: "week-11-1/course-catalog-app/dist/index.html" },
+      { label: "Portfolio Gallery", href: "week-11-1/portfolio-gallery/dist/index.html" },
+      { label: "Task 11", href: "week-11-1/task11/dist/index.html" }
     ]
   },
   {
@@ -128,7 +152,9 @@ export const weeks = [
     description: "Try interactive React demos for props, state, task management, student search, quizzes, and forms.",
     category: "React",
     tags: ["React", "Components"],
-    links: [{ label: "Open Week 11.2: React components portfolio", href: "https://ahmad02072006.github.io/week11-react/" }]
+    learned: ["Pass data through props", "Manage interactive state with hooks", "Build accessible React forms and controls"],
+    code: 'function Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count + 1)}>{count}</button>;\n}',
+    links: [{ label: "React components portfolio", href: "week-11-2/week11-react/dist/index.html" }]
   },
   {
     id: "week-12-1",
@@ -137,7 +163,9 @@ export const weeks = [
     description: "Explore a sneaker storefront with product collections and interactive shopping features.",
     category: "React",
     tags: ["React", "Storefront"],
-    links: [{ label: "Open Week 12.1: StrideLab store", href: "https://ahmad02072006.github.io/week12-react/" }]
+    learned: ["Manage product and cart state in React", "Build reusable storefront components", "Connect user actions to interface updates"],
+    code: 'const [cart, setCart] = useState([]);\nconst addToCart = (product) => setCart((items) => [...items, product]);',
+    links: [{ label: "StrideLab sneaker store", href: "week-12-1/week12-react/dist/index.html" }]
   },
   {
     id: "week-12-2",
@@ -146,7 +174,9 @@ export const weeks = [
     description: "Explore five React practice projects focused on effects and interactive behavior.",
     category: "React",
     tags: ["React", "Effects"],
-    links: [{ label: "Open Week 12_2: React Effects projects", href: "Web week 12_2/dist/index.html" }]
+    learned: ["Synchronize a component with external systems", "Clean up timers and requests", "Handle loading and error states for asynchronous work"],
+    code: 'useEffect(() => {\n  const controller = new AbortController();\n  loadData({ signal: controller.signal });\n  return () => controller.abort();\n}, []);',
+    links: [{ label: "React Effects projects", href: "week-12-2/dist/index.html" }]
   },
   {
     id: "week-13-1",
@@ -155,7 +185,9 @@ export const weeks = [
     description: "Explore six React form tasks with controlled inputs, validation, and accessible interactions.",
     category: "Forms",
     tags: ["React", "Forms", "Validation"],
-    links: [{ label: "Open Week 13_1: controlled form projects", href: "Web week 13_1/index.html" }]
+    learned: ["Keep form values in React state", "Validate data before submission", "Communicate field errors accessibly"],
+    code: 'const [name, setName] = useState("");\n<input value={name} onChange={(event) => setName(event.target.value)} />',
+    links: [{ label: "Controlled form projects", href: "week-13-1/index.html" }]
   }
 ];
 
@@ -163,7 +195,12 @@ export const featuredProject = {
   label: "Featured project",
   title: "API Atlas: Plan a Trip, All in One Place",
   description: "A travel planner with weather, currency conversion, and useful place details.",
-  links: [{ label: "Open featured project: API Atlas travel planner", href: "Project Submission/index.html" }]
+  links: [{ label: "Open featured project: API Atlas travel planner", href: "featured-project/index.html" }]
 };
 
 export const filters = ["All", "HTML-CSS", "React", "Forms"];
+
+export function getProjectUrl(path) {
+  const encodedPath = path.split("/").map((segment) => encodeURIComponent(segment)).join("/");
+  return `${import.meta.env.BASE_URL}${encodedPath}`;
+}

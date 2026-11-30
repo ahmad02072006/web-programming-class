@@ -11,9 +11,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm ci
+      - name: Build embedded week projects
+        run: |
+          for project in \
+            public/week-10-2/portfolio-main \
+            public/week-11-1/course-catalog-app \
+            public/week-11-1/portfolio-gallery \
+            public/week-11-1/task11 \
+            public/week-11-2/week11-react \
+            public/week-12-1/week12-react
+          do
+            npm --prefix "$project" ci
+            npm --prefix "$project" run build -- --base=./
+          done
+          rm -rf \
+            public/week-10-2/portfolio-main/node_modules \
+            public/week-11-1/course-catalog-app/node_modules \
+            public/week-11-1/portfolio-gallery/node_modules \
+            public/week-11-1/task11/node_modules \
+            public/week-11-2/week11-react/node_modules \
+            public/week-12-1/week12-react/node_modules
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }

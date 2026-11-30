@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { featuredProject, filters, weeks } from "./data/weeks.js";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { featuredProject, filters, getProjectUrl, weeks } from "./data/weeks.js";
 import { useCountUp, useTypingEffect } from "./hooks.js";
 import { useTheme } from "./context/ThemeContext.jsx";
-import ProjectModal from "./components/ProjectModal.jsx";
 import ProjectStatus from "./components/ProjectStatus.jsx";
 import WeekCard from "./components/WeekCard.jsx";
 
@@ -19,7 +19,6 @@ function readSavedFilter() {
 export default function App() {
   const [filter, setFilter] = useState(readSavedFilter);
   const [search, setSearch] = useState("");
-  const [selectedItem, setSelectedItem] = useState(null);
   const [activeSection, setActiveSection] = useState("weeks");
   const [contact, setContact] = useState({ name: "", email: "", message: "" });
   const [contactMessage, setContactMessage] = useState("");
@@ -27,7 +26,6 @@ export default function App() {
   const typedTagline = useTypingEffect(TAGLINE);
   const representedWeeks = new Set(weeks.map((week) => week.number.split(/[ ._]/)[1])).size;
   const [counterRef, completedCount] = useCountUp(representedWeeks);
-  const closeModal = useCallback(() => setSelectedItem(null), []);
 
   useEffect(() => {
     window.localStorage.setItem(FILTER_STORAGE_KEY, filter);
@@ -73,10 +71,10 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <Link className="skip-link" to={{ pathname: "/", hash: "#main-content" }}>Skip to main content</Link>
       <header className="hero" id="top">
         <nav className="site-nav shell" aria-label="Main navigation">
-          <a className="brand" href="#top">OA<span>.</span></a>
+          <Link className="brand" to={{ pathname: "/", hash: "#top" }}>OA<span>.</span></Link>
           <div className="nav-links">
             {[
               ["weeks", "Learning trail"],
@@ -84,14 +82,14 @@ export default function App() {
               ["about", "About"],
               ["contact", "Contact"]
             ].map(([id, label]) => (
-              <a
-                href={`#${id}`}
+              <Link
+                to={{ pathname: "/", hash: `#${id}` }}
                 key={id}
                 className={activeSection === id ? "active" : ""}
                 aria-current={activeSection === id ? "location" : undefined}
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
           <button
@@ -116,7 +114,7 @@ export default function App() {
               I’m Ochilov Akhmadjon, a web programming student at Gachon University.
               I learn by turning lessons into pages, experiments, and projects that work.
             </p>
-            <a className="button button-light" href="#weeks">Explore the weeks <span aria-hidden="true">↓</span></a>
+            <Link className="button button-light" to={{ pathname: "/", hash: "#weeks" }}>Explore the weeks <span aria-hidden="true">↓</span></Link>
           </div>
           <div className="hero-note" aria-hidden="true">
             <span>LEARNING IN PUBLIC</span>
@@ -175,7 +173,7 @@ export default function App() {
           {filteredWeeks.length ? (
             <div className="week-grid">
               {filteredWeeks.map((week, index) => (
-                <WeekCard key={week.id} week={week} index={index} onOpen={setSelectedItem} />
+                <WeekCard key={week.id} week={week} index={index} />
               ))}
             </div>
           ) : (
@@ -203,9 +201,14 @@ export default function App() {
               <p className="section-kicker">A project in practice</p>
               <h2 id="featured-title">{featuredProject.title}</h2>
               <p>{featuredProject.description}</p>
-              <button className="button button-light" type="button" onClick={() => setSelectedItem(featuredProject)}>
-                View project details <span aria-hidden="true">↗</span>
-              </button>
+              <a
+                className="button button-light"
+                href={getProjectUrl(featuredProject.links[0].href)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open project <span aria-hidden="true">↗</span>
+              </a>
             </div>
             <div className="atlas-visual" aria-hidden="true">
               <span className="atlas-sun" />
@@ -278,15 +281,13 @@ export default function App() {
       </main>
 
       <footer className="site-footer shell">
-        <a className="brand footer-brand" href="#top">OA<span>.</span></a>
+        <Link className="brand footer-brand" to={{ pathname: "/", hash: "#top" }}>OA<span>.</span></Link>
         <p>Built with curiosity · Web Programming</p>
         <div className="footer-links">
           <a href={GITHUB} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <a href={`mailto:${EMAIL}`}>Email <span aria-hidden="true">↗</span></a>
         </div>
       </footer>
-
-      {selectedItem && <ProjectModal item={selectedItem} onClose={closeModal} />}
     </>
   );
 }
