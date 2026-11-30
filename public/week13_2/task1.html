@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1024">
+<title>4-Page Portfolio Router App | Ochilov Akhmadjon · Week 13_2</title>
+<link rel="stylesheet" href="assets/style.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@remix-run/router@1.19.2/dist/router.umd.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router@6.26.2/dist/umd/react-router.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router-dom@6.26.2/dist/umd/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(typeof React==="undefined"){var r=document.getElementById("root");if(r)r.innerHTML='<div class="note">Could not load React from the CDN. Check your internet connection and reload.</div>';}});</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="dot">⚡</span><span>Ochilov Akhmadjon<small>WEEK 13_2 · FRIDAY · WEB PROGRAMMING</small></span></a>
+  <nav class="tasknav" aria-label="Week 13_2 tasks"><a href="index.html" class="">Hub</a><a href="task1.html" class="on">Task 1</a><a href="task2.html" class="">Task 2</a><a href="task3.html" class="">Task 3</a><a href="task4.html" class="">Task 4</a><a href="task5.html" class="">Task 5</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="hero"><span class="eyebrow">Homework & Challenge · Slide 28 / 39</span><h1 class="title">Task 1: <span>4-Page Portfolio Router App</span></h1><p class="lead">Home, About, Projects, ProjectDetail and Contact inside a shared Layout, with NavLink active styling, useParams, useNavigate(-1) and a 404 catch-all.</p></div>
+<section class="block">
+  <h2 class="sec">Live app</h2>
+  <div class="note" style="margin-bottom:14px">This is a real React Router v6 app (<code class="i">HashRouter</code> so it works inside this page and on GitHub Pages). Try the nav, filter the projects, open a detail page, press <b>Back</b>, and type a wrong URL like <code class="i">#/oops</code>.</div>
+  <div id="root"></div>
+</section>
+
+<section class="block">
+  <h2 class="sec">What this covers</h2>
+  <div class="grid">
+    <div class="card"><b>Slide 28 · Code Challenge</b><p style="color:var(--muted);margin:.4em 0 0">4 pages in a shared Layout (NavBar + Footer): Home, About, Projects, ProjectDetail, plus a <code class="i">path="*"</code> 404.</p></div>
+    <div class="card"><b>Slide 39 · Homework</b><p style="color:var(--muted);margin:.4em 0 0">Contact page (controlled form, logs to console), data in <code class="i">data.js</code>, every project links to <code class="i">/projects/:id</code>.</p></div>
+    <div class="card"><b>Hooks used</b><p style="color:var(--muted);margin:.4em 0 0"><code class="i">NavLink</code> · <code class="i">Outlet</code> · <code class="i">useParams</code> · <code class="i">useNavigate(-1)</code> · <code class="i">useState</code></p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2 class="sec">Route map</h2>
+<pre class="code">&lt;Routes&gt;
+  &lt;Route path="/" element={&lt;Layout /&gt;}&gt;        // NavBar + &lt;Outlet /&gt; + Footer
+    &lt;Route index element={&lt;Home /&gt;} /&gt;
+    &lt;Route path="about" element={&lt;About /&gt;} /&gt;
+    &lt;Route path="projects" element={&lt;Projects /&gt;} /&gt;
+    &lt;Route path="projects/:id" element={&lt;ProjectDetail /&gt;} /&gt;
+    &lt;Route path="contact" element={&lt;Contact /&gt;} /&gt;
+  &lt;/Route&gt;
+  &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+&lt;/Routes&gt;</pre>
+  <p style="color:var(--muted)">Suggested Vite structure for your GitHub repo: <code class="i">src/data.js</code>, <code class="i">src/Layout.jsx</code>, <code class="i">src/pages/{Home,About,Projects,ProjectDetail,Contact}.jsx</code>, <code class="i">src/App.jsx</code>. The code below in this page's source can be split into those files directly.</p>
+</section>
+
+<style>
+.pf{--p:#2b4fa3;--p2:#20b2cc;font-family:"Segoe UI",system-ui,sans-serif;color:#1a1d3a;background:#f6f7ff;display:flex;flex-direction:column;min-height:560px}
+.pf nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;padding:12px 20px;border-bottom:1px solid #e3e6fb}
+.pf .logo{font-weight:800;margin-right:auto;background:linear-gradient(120deg,#8b7bff,#ff6b8b);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.1rem}
+.pf nav a{text-decoration:none;color:#4a4f7a;padding:6px 14px;border-radius:999px;font-size:.92rem;font-weight:600}
+.pf nav a:hover{background:#eef0ff}
+.pf nav a.active{background:linear-gradient(120deg,#8b7bff,#ff6b8b);color:#fff}
+.pf main{flex:1;padding:26px 24px}
+.pf footer{padding:14px;text-align:center;font-size:.82rem;color:#7a7fa8;background:#fff;border-top:1px solid #e3e6fb}
+.pf h1{margin:.1em 0 .3em;font-size:2rem}
+.pf .hero2{background:linear-gradient(135deg,#8b7bff,#ff6b8b 70%,#ffc857);color:#fff;border-radius:18px;padding:34px}
+.pf .hero2 p{max-width:520px;opacity:.95}
+.pf .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.pf .stats div{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(43,79,163,.08)}
+.pf .stats b{display:block;font-size:1.8rem;color:#6c5ce7}
+.pf .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.pf .pcard{background:#fff;border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(43,79,163,.08);display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--c,#8b7bff)}
+.pf .pcard h3{margin:0}.pf .tag{align-self:flex-start;font-size:.72rem;font-weight:700;background:#eef0ff;color:#4b3fd0;padding:2px 10px;border-radius:999px}
+.pf .pcard a{margin-top:auto;font-weight:700;color:#6c5ce7;text-decoration:none}
+.pf .filters{display:flex;gap:8px;flex-wrap:wrap}
+.pf .filters button,.pf .pbtn{border:1px solid #d6d9f5;background:#fff;color:#4a4f7a;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;font-family:inherit}
+.pf .filters button.on,.pf .pbtn.fill{background:#6c5ce7;color:#fff;border-color:#6c5ce7}
+.pf .two{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+.pf .photo{aspect-ratio:1;border-radius:20px;background:linear-gradient(135deg,#20b2cc,#8b7bff);display:grid;place-items:center;font-size:4rem;color:#fff;font-weight:800}
+.pf .skills{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.pf .skills li{background:#fff;border:1px solid #e3e6fb;padding:4px 12px;border-radius:999px;font-weight:600;font-size:.88rem}
+.pf form{display:grid;gap:12px;max-width:460px}
+.pf input,.pf textarea{padding:10px 12px;border:1px solid #d6d9f5;border-radius:10px;font:inherit}
+.pf .ok{background:#e7fbf1;color:#17794d;padding:10px 14px;border-radius:10px;font-weight:600}
+.pf .big404{font-size:5rem;font-weight:900;margin:0;background:linear-gradient(120deg,#8b7bff,#ff6b8b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pf a.ext{color:#2b4fa3;font-weight:700}
+@media(max-width:640px){.pf .two{grid-template-columns:1fr}.pf .stats{grid-template-columns:1fr}}
+</style>
+
+<script type="text/babel" data-presets="react">
+const { HashRouter, Routes, Route, NavLink, Link, Outlet, useParams, useNavigate, useLocation } = ReactRouterDOM;
+const { useState } = React;
+
+/* ---------- src/data.js ----------
+   Replace LINKS with your real project URLs from your class site. */
+const LINKS = {
+  classSite: "https://ahmad02072006.github.io/web-programming-class/",
+};
+const OWNER = { name: "Ochilov Akhmadjon", course: "Web Programming · K0126_002", uni: "Gachon University" };
+const projects = [
+  { id: "1", title: "Portfolio Site",   tech: "React",            year: 2026, color: "#8b7bff", desc: "This very portfolio, rebuilt as a React SPA with React Router v6 and a shared layout.", link: LINKS.classSite },
+  { id: "2", title: "Weather App",      tech: "React + API",      year: 2026, color: "#20b2cc", desc: "Search a city and fetch live weather with useEffect and a public API.",                  link: LINKS.classSite },
+  { id: "3", title: "Todo List",        tech: "React + useState", year: 2026, color: "#ff6b8b", desc: "Add, complete and delete tasks. State lives in useState and derives the counters.",     link: LINKS.classSite },
+  { id: "4", title: "Shopping Cart",    tech: "React + useState", year: 2026, color: "#ffc857", desc: "Product list with a cart: quantity controls and a computed total.",                      link: LINKS.classSite },
+  { id: "5", title: "GitHub Finder",    tech: "React + API",      year: 2026, color: "#4ade9b", desc: "Look up a GitHub user and show repositories using the GitHub REST API.",                  link: LINKS.classSite },
+  { id: "6", title: "Responsive Landing", tech: "HTML/CSS",       year: 2026, color: "#6c5ce7", desc: "Mobile-first landing page built with Flexbox and CSS Grid.",                             link: LINKS.classSite },
+];
+const techs = ["All", ...new Set(projects.map(p => p.tech))];
+
+/* ---------- Layout.jsx ---------- */
+function Layout() {
+  const cls = ({ isActive }) => (isActive ? "active" : "");
+  return (
+    <div className="pf">
+      <nav>
+        <span className="logo">&lt;Akhmadjon/&gt;</span>
+        <NavLink to="/" end className={cls}>Home</NavLink>
+        <NavLink to="/about" className={cls}>About</NavLink>
+        <NavLink to="/projects" className={cls}>Projects</NavLink>
+        <NavLink to="/contact" className={cls}>Contact</NavLink>
+      </nav>
+      <main><Outlet /></main>
+      <footer>© 2026 {OWNER.name} · {OWNER.course} · {OWNER.uni}</footer>
+    </div>
+  );
+}
+
+/* ---------- pages ---------- */
+function Home() {
+  return (
+    <>
+      <div className="hero2">
+        <h1>Hi, I'm {OWNER.name} 👋</h1>
+        <p>A web programming student building multi-page apps without page reloads. Welcome to my React Router portfolio.</p>
+        <Link to="/projects" className="pbtn" style={{ textDecoration: "none", display: "inline-block", marginTop: 8 }}>See my projects →</Link>
+      </div>
+      <div className="stats">
+        <div><b>{projects.length}</b>Projects</div>
+        <div><b>{new Set(projects.map(p => p.tech)).size + 2}</b>Technologies</div>
+        <div><b>1+</b>Years coding</div>
+      </div>
+    </>
+  );
+}
+
+function About() {
+  const skills = ["HTML5", "CSS3", "JavaScript", "React", "React Router", "Git & GitHub", "Responsive design"];
+  return (
+    <div className="two">
+      <div className="photo">OA</div>
+      <div>
+        <h1>About me</h1>
+        <p>I'm a student at {OWNER.uni} learning modern front-end development. I enjoy turning ideas into clean, accessible, responsive interfaces.</p>
+        <h3>Education</h3>
+        <p>B.Sc. in Computer Science, {OWNER.uni} · Course: {OWNER.course}</p>
+        <h3>Skills</h3>
+        <ul className="skills">{skills.map(s => <li key={s}>{s}</li>)}</ul>
+        <p>More work: <a className="ext" href={LINKS.classSite} target="_blank" rel="noreferrer">my class website ↗</a></p>
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ p }) {
+  return (
+    <article className="pcard" style={{ "--c": p.color }}>
+      <span className="tag">{p.tech}</span>
+      <h3>{p.title}</h3>
+      <p style={{ margin: 0, color: "#5a5f88", fontSize: ".9rem" }}>{p.desc}</p>
+      <Link to={`/projects/${p.id}`}>View details →</Link>
+    </article>
+  );
+}
+
+function Projects() {
+  const [tech, setTech] = useState("All");
+  const list = projects.filter(p => tech === "All" || p.tech === tech);
+  return (
+    <>
+      <h1>Projects</h1>
+      <div className="filters" role="group" aria-label="Filter by technology">
+        {techs.map(t => (
+          <button key={t} className={t === tech ? "on" : ""} onClick={() => setTech(t)}>{t}</button>
+        ))}
+      </div>
+      <div className="pgrid">{list.map(p => <ProjectCard key={p.id} p={p} />)}</div>
+      {list.length === 0 && <p>No projects for this filter.</p>}
+    </>
+  );
+}
+
+function ProjectDetail() {
+  const { id } = useParams();            // always a string
+  const navigate = useNavigate();
+  const p = projects.find(x => x.id === id);
+  if (!p) return <><h1>Project not found</h1><p>No project with id "{id}".</p><Link to="/projects">← All projects</Link></>;
+  return (
+    <article>
+      <button className="pbtn" onClick={() => navigate(-1)}>← Back</button>
+      <h1 style={{ marginTop: 16 }}>{p.title}</h1>
+      <span className="tag" style={{ background: p.color, color: "#fff", padding: "3px 12px", borderRadius: 999, fontWeight: 700, fontSize: ".78rem" }}>{p.tech}</span>
+      <p style={{ marginTop: 14 }}>{p.desc}</p>
+      <p><b>Year:</b> {p.year} &nbsp; <b>URL param:</b> <code>id = "{id}"</code></p>
+      <p><a className="ext" href={p.link} target="_blank" rel="noreferrer">Open project / class site ↗</a></p>
+    </article>
+  );
+}
+
+function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+  const change = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = e => {
+    e.preventDefault();
+    console.log("Contact form submitted:", form);   // homework: log to the console
+    setSent(true);
+    setForm({ name: "", email: "", message: "" });
+  };
+  return (
+    <>
+      <h1>Contact</h1>
+      {sent && <p className="ok">Thanks! Your message was logged to the console (open DevTools).</p>}
+      <form onSubmit={submit}>
+        <input name="name" placeholder="Your name" value={form.name} onChange={change} required />
+        <input name="email" type="email" placeholder="Email" value={form.email} onChange={change} required />
+        <textarea name="message" rows="4" placeholder="Message" value={form.message} onChange={change} required />
+        <button className="pbtn fill" type="submit">Send</button>
+      </form>
+    </>
+  );
+}
+
+function NotFound() {
+  const loc = useLocation();
+  return (
+    <div className="pf" style={{ textAlign: "center", justifyContent: "center", padding: 40 }}>
+      <p className="big404">404</p>
+      <h2>Page not found</h2>
+      <p>No route matches <code>{loc.pathname}</code></p>
+      <Link className="pbtn fill" style={{ textDecoration: "none", alignSelf: "center" }} to="/">Go home</Link>
+    </div>
+  );
+}
+
+/* ---------- App.jsx + browser frame ---------- */
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  return (
+    <div className="bar">
+      <div className="lights"><i></i><i></i><i></i></div>
+      <button className="nb" onClick={() => navigate(-1)} aria-label="Back">◀</button>
+      <button className="nb" onClick={() => navigate(1)} aria-label="Forward">▶</button>
+      <div className="url">https://my-portfolio.dev{loc.pathname}{loc.search}</div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div className="frame">
+      <BrowserBar />
+      <div className="screen">
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="about" element={<About />} />
+            <Route path="projects" element={<Projects />} />
+            <Route path="projects/:id" element={<ProjectDetail />} />
+            <Route path="contact" element={<Contact />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<HashRouter><App /></HashRouter>);
+</script>
+
+</main>
+<footer class="foot"><div class="wrap">© 2026 Ochilov Akhmadjon · Web Programming K0126_002 · Gachon University · <a href="../index.html">← Back to class site</a></div></footer>
+</body>
+</html>

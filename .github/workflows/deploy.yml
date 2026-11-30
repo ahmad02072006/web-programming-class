@@ -1,0 +1,48 @@
+name: Deploy to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - name: Build embedded week projects (only those with source)
+        run: |
+          for project in \
+            public/week-10-2/portfolio-main \
+            public/week-11-1/course-catalog-app \
+            public/week-11-1/portfolio-gallery \
+            public/week-11-1/task11 \
+            public/week-11-2/week11-react \
+            public/week-12-1/week12-react
+          do
+            if [ -f "$project/package.json" ] && [ -f "$project/package-lock.json" ]; then
+              echo "Building $project"
+              npm --prefix "$project" ci
+              npm --prefix "$project" run build -- --base=./
+              rm -rf "$project/node_modules"
+            else
+              echo "Skipping $project (no source/lockfile, using committed dist)"
+            fi
+          done
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

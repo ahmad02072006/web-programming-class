@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1024">
+<title>React Router Interactive Lab | Ochilov Akhmadjon · Week 13_2</title>
+<link rel="stylesheet" href="assets/style.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@remix-run/router@1.19.2/dist/router.umd.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router@6.26.2/dist/umd/react-router.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router-dom@6.26.2/dist/umd/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(typeof React==="undefined"){var r=document.getElementById("root");if(r)r.innerHTML='<div class="note">Could not load React from the CDN. Check your internet connection and reload.</div>';}});</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="dot">⚡</span><span>Ochilov Akhmadjon<small>WEEK 13_2 · FRIDAY · WEB PROGRAMMING</small></span></a>
+  <nav class="tasknav" aria-label="Week 13_2 tasks"><a href="index.html" class="">Hub</a><a href="task1.html" class="">Task 1</a><a href="task2.html" class="">Task 2</a><a href="task3.html" class="">Task 3</a><a href="task4.html" class="on">Task 4</a><a href="task5.html" class="">Task 5</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="hero"><span class="eyebrow">Live Demos & Source · 01-07</span><h1 class="title">Task 4: <span>React Router Interactive Lab</span></h1><p class="lead">Seven live patterns: setup and 404, Link vs NavLink, useParams, useNavigate, nested Outlet, useSearchParams and ProtectedRoute.</p></div>
+<section class="block">
+  <h2 class="sec">React Router Interactive Lab</h2>
+  <p class="lead" style="margin-bottom:14px">Seven live patterns from the lecture. Each demo runs in its own isolated router (with its own fake address bar), and the matching source is shown under it.</p>
+  <div id="root"></div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.lab .side{display:flex;flex-direction:column;gap:6px;position:sticky;top:78px}
+.lab .side button{font:inherit;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:center}
+.lab .side button b{font-family:var(--mono);color:var(--amber)}
+.lab .side button.on{background:var(--grad2);color:#fff;border-color:transparent}
+.lab .side button.on b{color:#fff}
+.lab .main h3{margin:.1em 0 .2em}
+.lab .tabs2{display:flex;gap:8px;margin:12px 0 6px}
+.lab .tabs2 button{font:inherit;font-weight:700;border-radius:999px;padding:5px 14px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted)}
+.lab .tabs2 button.on{background:var(--amber);color:#2a2000;border-color:var(--amber)}
+.m{font-family:"Segoe UI",system-ui,sans-serif;padding:16px;min-height:250px;color:#1a1d3a}
+.m nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e3e6fb}
+.m a{color:#4a4f7a;text-decoration:none;font-weight:600;padding:4px 12px;border-radius:8px}
+.m nav a:hover{background:#eef0ff}
+.m a.active,.m nav a.active{background:#6c5ce7;color:#fff}
+.m button.b{font:inherit;font-weight:700;border:0;border-radius:9px;padding:7px 13px;cursor:pointer;background:#6c5ce7;color:#fff;margin:3px 6px 3px 0}
+.m button.b.alt{background:#ff6b8b}.m button.b.n{background:#e8eaff;color:#2a2d5c}
+.m input{padding:8px 12px;border:1px solid #d6d9f5;border-radius:9px;font:inherit}
+.m .kv{font-family:var(--mono);background:#0a0b1c;color:#9ef0c2;border-radius:10px;padding:9px 13px;margin:8px 0;font-size:.85rem}
+.m .stk{display:flex;flex-direction:column-reverse;gap:5px;max-width:300px;margin:8px 0}
+.m .stk div{padding:5px 12px;border-radius:8px;background:#eef0ff;border:1px solid #d6d9f5;font-family:var(--mono);font-size:.82rem}
+.m .stk div.cur{background:#6c5ce7;color:#fff}
+.m .prod{display:flex;justify-content:space-between;padding:8px 12px;background:#f6f7ff;border-radius:9px;margin:5px 0}
+.m .slot{border:2px dashed #ff6b8b;background:#fff5f8;border-radius:10px;padding:12px;margin-top:8px}
+.m .pill2{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+@media(max-width:760px){.lab{grid-template-columns:1fr}.lab .side{position:static;flex-direction:row;flex-wrap:wrap}}
+</style>
+
+<script type="text/babel" data-presets="react">
+const { MemoryRouter, Routes, Route, Link, NavLink, Outlet, Navigate, useParams, useNavigate, useLocation, useNavigationType, useSearchParams } = ReactRouterDOM;
+const { useState, useEffect, useRef } = React;
+
+/* ---------- helpers ---------- */
+function UrlBar() {
+  const loc = useLocation(); const navigate = useNavigate();
+  return (
+    <div className="bar">
+      <div className="lights"><i></i><i></i><i></i></div>
+      <button className="nb" onClick={() => navigate(-1)} aria-label="Back">◀</button>
+      <button className="nb" onClick={() => navigate(1)} aria-label="Forward">▶</button>
+      <div className="url">https://my-app.dev{loc.pathname}{loc.search}</div>
+    </div>
+  );
+}
+function Mini({ start = "/", children }) {
+  return (
+    <MemoryRouter initialEntries={[start]}>
+      <div className="frame"><UrlBar /><div className="m">{children}</div></div>
+    </MemoryRouter>
+  );
+}
+function useStack() {
+  const loc = useLocation(); const type = useNavigationType();
+  const st = useRef({ entries: [], idx: -1 }); const [, f] = useState(0);
+  useEffect(() => {
+    const s = st.current; const e = { key: loc.key, path: loc.pathname };
+    if (s.idx === -1) { s.entries = [e]; s.idx = 0; }
+    else if (type === "PUSH") { s.entries = [...s.entries.slice(0, s.idx + 1), e]; s.idx++; }
+    else if (type === "REPLACE") { s.entries = s.entries.map((x, i) => (i === s.idx ? e : x)); }
+    else { const i = s.entries.findIndex(x => x.key === loc.key); if (i >= 0) s.idx = i; }
+    f(n => n + 1);
+  }, [loc.key]);
+  return st.current;
+}
+const Stack = ({ h }) => (
+  <div className="stk">{h.entries.map((e, i) => <div key={e.key + i} className={i === h.idx ? "cur" : ""}>{e.path}{i === h.idx ? "  ← here" : ""}</div>)}</div>
+);
+const NF = () => { const { pathname } = useLocation(); return <div><h2 style={{ color: "#ff6b8b", margin: 0 }}>404</h2><p>No route matches <code>{pathname}</code> → the <code>path="*"</code> catch-all rendered.</p><Link to="/">Home</Link></div>; };
+
+/* ---------- 01 ---------- */
+const src1 = `import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+<BrowserRouter>
+  <Routes>
+    <Route path="/"         element={<Home />} />
+    <Route path="/about"    element={<About />} />
+    <Route path="/projects" element={<Projects />} />
+    <Route path="*"         element={<NotFound />} />  {/* 404 */}
+  </Routes>
+</BrowserRouter>`;
+function Lab1() {
+  return (
+    <Mini>
+      <nav><Link to="/">Home</Link><Link to="/about">About</Link><Link to="/projects">Projects</Link><Link to="/nope">/nope (404)</Link></nav>
+      <Routes>
+        <Route path="/" element={<h2>🏠 Home</h2>} />
+        <Route path="/about" element={<h2>👤 About</h2>} />
+        <Route path="/projects" element={<h2>📁 Projects</h2>} />
+        <Route path="*" element={<NF />} />
+      </Routes>
+    </Mini>
+  );
+}
+
+/* ---------- 02 ---------- */
+const src2 = `<Link to="/">Home</Link>                {/* no active state */}
+
+<NavLink
+  to="/projects"
+  className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
+>Projects</NavLink>
+
+<NavLink
+  to="/contact"
+  style={({ isActive }) => isActive ? { fontWeight: 'bold', color: '#20B2CC' } : {}}
+>Contact</NavLink>`;
+function Lab2() {
+  const P = ({ t }) => <h2>{t}</h2>;
+  return (
+    <Mini>
+      <nav>
+        <Link to="/">Home (Link)</Link>
+        <Link to="/about">About (Link)</Link>
+        <NavLink to="/projects" className={({ isActive }) => (isActive ? "active" : "")}>Projects (NavLink · className)</NavLink>
+        <NavLink to="/contact" style={({ isActive }) => (isActive ? { fontWeight: "bold", color: "#20B2CC", background: "#e6fbff" } : {})}>Contact (NavLink · style)</NavLink>
+      </nav>
+      <Routes>
+        <Route path="/" element={<P t="Home" />} /><Route path="/about" element={<P t="About" />} />
+        <Route path="/projects" element={<P t="Projects" />} /><Route path="/contact" element={<P t="Contact" />} />
+      </Routes>
+      <p style={{ color: "#6a6f99" }}>Only the two <b>NavLink</b>s know when they are the current page. A plain <code>&lt;a href&gt;</code> would reload the page and lose state.</p>
+    </Mini>
+  );
+}
+
+/* ---------- 03 ---------- */
+const projects = [
+  { id: "1", title: "Portfolio Site", tech: "React" },
+  { id: "2", title: "Weather App", tech: "React + API" },
+  { id: "3", title: "Todo List", tech: "React + useState" },
+];
+const src3 = `<Route path="/projects/:id" element={<ProjectDetail />} />
+
+function ProjectDetail() {
+  const { id } = useParams();                 // { id: "2" } always a string
+  const project = projects.find(p => p.id === id);
+  if (!project) return <p>Not found. <Link to="/projects">Back</Link></p>;
+  return <article><h1>{project.title}</h1><p>Tech: {project.tech}</p></article>;
+}`;
+function Detail3() {
+  const { id } = useParams();
+  const p = projects.find(x => x.id === id);
+  if (!p) return <p>Not found (id = "{id}"). <Link to="/projects">Back</Link></p>;
+  return <article><h2 style={{ margin: 0 }}>{p.title}</h2><p>Tech: {p.tech}</p><div className="kv">useParams() → {JSON.stringify({ id })}</div><Link to="/projects">← Back</Link></article>;
+}
+function Lab3() {
+  return (
+    <Mini start="/projects">
+      <Routes>
+        <Route path="/projects" element={<div><h2 style={{ margin: 0 }}>Projects</h2>{projects.map(p => <div className="prod" key={p.id}><span>{p.title}</span><Link to={`/projects/${p.id}`}>/projects/{p.id}</Link></div>)}<div className="prod"><span>Unknown project</span><Link to="/projects/99">/projects/99</Link></div></div>} />
+        <Route path="/projects/:id" element={<Detail3 />} />
+      </Routes>
+    </Mini>
+  );
+}
+
+/* ---------- 04 ---------- */
+const src4 = `const navigate = useNavigate();
+
+navigate('/dashboard');                     // push: Back returns to /login
+navigate('/dashboard', { replace: true });  // replace: Back skips /login
+navigate(-1);                               // same as the browser Back button`;
+function Login4() {
+  const navigate = useNavigate(); const h = useStack();
+  return (
+    <div>
+      <h2 style={{ margin: 0 }}>/login</h2>
+      <p>Pretend you just logged in successfully:</p>
+      <button className="b" onClick={() => navigate("/dashboard")}>navigate('/dashboard')</button>
+      <button className="b alt" onClick={() => navigate("/dashboard", { replace: true })}>navigate('/dashboard', {"{ replace: true }"})</button>
+      <p style={{ marginBottom: 0 }}>History stack:</p><Stack h={h} />
+    </div>
+  );
+}
+function Dash4() {
+  const navigate = useNavigate(); const h = useStack();
+  return (
+    <div>
+      <h2 style={{ margin: 0 }}>/dashboard ✅</h2>
+      <button className="b n" onClick={() => navigate(-1)}>navigate(-1)</button>
+      <button className="b n" onClick={() => navigate("/login")}>back to /login</button>
+      <p style={{ marginBottom: 0 }}>History stack:</p><Stack h={h} />
+      <p style={{ color: "#6a6f99" }}>Press ◀ in the bar: after <b>replace</b> the login entry is gone.</p>
+    </div>
+  );
+}
+function Lab4() {
+  return <Mini start="/home"><Routes><Route path="/home" element={<div><h2 style={{ margin: 0 }}>/home</h2><Link to="/login">Go to /login →</Link></div>} /><Route path="/login" element={<Login4 />} /><Route path="/dashboard" element={<Dash4 />} /></Routes></Mini>;
+}
+
+/* ---------- 05 ---------- */
+const src5 = `<Routes>
+  <Route path="/" element={<Layout />}>
+    <Route index            element={<Home />} />
+    <Route path="about"     element={<About />} />
+    <Route path="projects"  element={<Projects />} />
+  </Route>
+  <Route path="*" element={<NotFound />} />
+</Routes>
+
+function Layout() {
+  return (<div><Navigation /><main><Outlet /></main><Footer /></div>);
+}`;
+function Layout5() {
+  const cls = ({ isActive }) => (isActive ? "active" : "");
+  return (
+    <div>
+      <nav><NavLink to="/" end className={cls}>Home</NavLink><NavLink to="/about" className={cls}>About</NavLink><NavLink to="/projects" className={cls}>Projects</NavLink></nav>
+      <div className="slot"><b style={{ color: "#ff6b8b" }}>&lt;Outlet /&gt;</b><div style={{ marginTop: 6 }}><Outlet /></div></div>
+      <p style={{ color: "#6a6f99", marginBottom: 0 }}>&lt;Footer /&gt; · shared by every page</p>
+    </div>
+  );
+}
+function Lab5() {
+  return <Mini><Routes><Route path="/" element={<Layout5 />}><Route index element={<h3 style={{ margin: 0 }}>🏠 Home (index)</h3>} /><Route path="about" element={<h3 style={{ margin: 0 }}>👤 About</h3>} /><Route path="projects" element={<h3 style={{ margin: 0 }}>📁 Projects</h3>} /></Route><Route path="*" element={<NF />} /></Routes></Mini>;
+}
+
+/* ---------- 06 ---------- */
+const products = [
+  { id: 1, name: "React Stickers", price: 4, date: 3 },
+  { id: 2, name: "Reactive Poster", price: 9, date: 2 },
+  { id: 3, name: "React Handbook", price: 25, date: 1 },
+  { id: 4, name: "Router Mug", price: 12, date: 4 },
+];
+const src6 = `const [searchParams, setSearchParams] = useSearchParams();
+const query  = searchParams.get('q')    || '';
+const sortBy = searchParams.get('sort') || 'newest';
+
+const handleSearch = e => setSearchParams({ q: e.target.value, sort: sortBy });
+const handleSort   = sort => setSearchParams({ q: query, sort });
+
+const filtered = products
+  .filter(p => p.name.toLowerCase().includes(query.toLowerCase()))
+  .sort((a, b) => sortBy === 'price' ? a.price - b.price : b.date - a.date);`;
+function Search6() {
+  const [sp, setSp] = useSearchParams();
+  const query = sp.get("q") || ""; const sortBy = sp.get("sort") || "newest";
+  const list = products.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).sort((a, b) => (sortBy === "price" ? a.price - b.price : b.date - a.date));
+  return (
+    <div>
+      <input value={query} onChange={e => setSp({ q: e.target.value, sort: sortBy })} placeholder="Search products..." />
+      <div style={{ margin: "8px 0" }}>
+        <button className={"b" + (sortBy === "price" ? "" : " n")} onClick={() => setSp({ q: query, sort: "price" })}>Sort by Price</button>
+        <button className={"b" + (sortBy === "newest" ? "" : " n")} onClick={() => setSp({ q: query, sort: "newest" })}>Newest</button>
+      </div>
+      <div className="kv">q = "{query}" · sort = "{sortBy}"</div>
+      {list.map(p => <div className="prod" key={p.id}><b>{p.name}</b><span>${p.price}</span></div>)}
+      {list.length === 0 && <p>No matches.</p>}
+    </div>
+  );
+}
+function Lab6() { return <Mini start="/products?q=react&sort=price"><Routes><Route path="/products" element={<Search6 />} /></Routes></Mini>; }
+
+/* ---------- 07 ---------- */
+const src7 = `function ProtectedRoute({ isAuthenticated }) {
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return <Outlet />;                          // render child routes
+}
+
+<Routes>
+  <Route path="/login" element={<Login />} />
+  <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
+    <Route path="/dashboard" element={<Dashboard />} />
+    <Route path="/profile"   element={<Profile />} />
+    <Route path="/settings"  element={<Settings />} />
+  </Route>
+  <Route path="*" element={<NotFound />} />
+</Routes>`;
+function ProtectedRoute({ isAuthenticated }) {
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return <Outlet />;
+}
+function Inner7({ auth, setAuth }) {
+  const navigate = useNavigate();
+  return (
+    <div>
+      <nav>
+        <Link to="/dashboard">/dashboard</Link><Link to="/profile">/profile</Link><Link to="/settings">/settings</Link>
+        <span style={{ marginLeft: "auto" }}>
+          {auth ? <button className="b alt" onClick={() => { setAuth(false); navigate("/login"); }}>Log out</button> : <span className="pill2" style={{ background: "#ffe3ea", color: "#c0264a" }}>logged out</span>}
+        </span>
+      </nav>
+      <Routes>
+        <Route path="/login" element={<div><h2 style={{ margin: 0 }}>🔐 Login</h2><p>You were redirected here (replace) because the route is protected.</p><button className="b" onClick={() => { setAuth(true); navigate("/dashboard", { replace: true }); }}>Log in (fake)</button></div>} />
+        <Route element={<ProtectedRoute isAuthenticated={auth} />}>
+          <Route path="/dashboard" element={<h2>📊 Dashboard (private)</h2>} />
+          <Route path="/profile" element={<h2>🙍 Profile (private)</h2>} />
+          <Route path="/settings" element={<h2>⚙️ Settings (private)</h2>} />
+        </Route>
+        <Route path="*" element={<NF />} />
+      </Routes>
+      <p style={{ color: "#6a6f99", fontSize: ".85rem" }}>Not real security: the server must verify a token or session on every protected request.</p>
+    </div>
+  );
+}
+function Lab7() {
+  const [auth, setAuth] = useState(false);
+  return <Mini start="/dashboard"><Inner7 auth={auth} setAuth={setAuth} /></Mini>;
+}
+
+/* ---------- lab shell ---------- */
+const labs = [
+  { n: "01", name: "Setup & 404", t: "Routes, Route and the 404 catch-all", Comp: Lab1, src: src1, file: "01-SetupRoutes.jsx" },
+  { n: "02", name: "Link vs NavLink", t: "NavLink adds an active state", Comp: Lab2, src: src2, file: "02-LinkVsNavLink.jsx" },
+  { n: "03", name: "useParams", t: "URL parameters: /projects/:id", Comp: Lab3, src: src3, file: "03-UseParams.jsx" },
+  { n: "04", name: "useNavigate", t: "Programmatic navigation: push, replace, back", Comp: Lab4, src: src4, file: "04-UseNavigate.jsx" },
+  { n: "05", name: "Nested Outlet", t: "Shared layout with <Outlet />", Comp: Lab5, src: src5, file: "05-NestedLayout.jsx" },
+  { n: "06", name: "useSearchParams", t: "Query parameters: ?q=react&sort=price", Comp: Lab6, src: src6, file: "06-SearchParams.jsx" },
+  { n: "07", name: "ProtectedRoute", t: "Auth guard with Navigate + Outlet", Comp: Lab7, src: src7, file: "07-ProtectedRoute.jsx" },
+];
+function Lab() {
+  const initial = Math.max(0, labs.findIndex(l => "#" + l.n === window.location.hash.replace("#lab", "#")));
+  const [i, setI] = useState(initial);
+  const [view, setView] = useState("demo");
+  const L = labs[i];
+  return (
+    <div className="lab">
+      <div className="side">
+        {labs.map((l, k) => <button key={l.n} className={k === i ? "on" : ""} onClick={() => { setI(k); setView("demo"); }}><b>{l.n}</b>{l.name}</button>)}
+      </div>
+      <div className="main card">
+        <span className="eyebrow">Lab {L.n}</span>
+        <h3>{L.t}</h3>
+        <div className="tabs2">
+          <button className={view === "demo" ? "on" : ""} onClick={() => setView("demo")}>▶ Live demo</button>
+          <button className={view === "src" ? "on" : ""} onClick={() => setView("src")}>{"</>"} Source · {L.file}</button>
+        </div>
+        {view === "demo" ? <L.Comp key={L.n} /> : <pre className="code">{L.src}</pre>}
+        {view === "demo" && <details className="ans"><summary>Show source ({L.file})</summary><pre className="code">{L.src}</pre></details>}
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Lab />);
+</script>
+
+</main>
+<footer class="foot"><div class="wrap">© 2026 Ochilov Akhmadjon · Web Programming K0126_002 · Gachon University · <a href="../index.html">← Back to class site</a></div></footer>
+</body>
+</html>

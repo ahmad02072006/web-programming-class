@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1024">
+<title>Friday Sprint Quiz & Concept Mastery | Ochilov Akhmadjon · Week 13_2</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="dot">⚡</span><span>Ochilov Akhmadjon<small>WEEK 13_2 · FRIDAY · WEB PROGRAMMING</small></span></a>
+  <nav class="tasknav" aria-label="Week 13_2 tasks"><a href="index.html" class="">Hub</a><a href="task1.html" class="">Task 1</a><a href="task2.html" class="">Task 2</a><a href="task3.html" class="">Task 3</a><a href="task4.html" class="">Task 4</a><a href="task5.html" class="on">Task 5</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="hero"><span class="eyebrow">Sprint Quiz & Mastery</span><h1 class="title">Task 5: <span>Friday Sprint Quiz & Concept Mastery</span></h1><p class="lead">12-question Friday sprint quiz plus the nine lecture slide quizzes with per-option reasoning.</p></div>
+<section class="block">
+  <h2 class="sec">Sprint Quiz &amp; Concept Mastery</h2>
+  <div class="note" style="margin-bottom:16px"><b>Check before submitting:</b> the 9 lecture slide quizzes below are taken exactly from your lecture PDF. The official 12 Friday Sprint Quiz questions could not be loaded from the course site, so the 12 here are practice questions I wrote from the same lecture. To use the official ones, replace the <code class="i">SPRINT</code> array in this file's script (search for <code class="i">SPRINT =</code>).</div>
+  <div class="qtabs" role="tablist">
+    <button class="on" data-set="sprint" role="tab">Friday Sprint Quiz · 12 questions</button>
+    <button data-set="slides" role="tab">Lecture Slide Quizzes · 9 questions</button>
+  </div>
+  <div id="quiz"></div>
+</section>
+
+<style>
+.qtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.qtabs button{font:inherit;font-weight:700;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:10px 18px;border-radius:12px;cursor:pointer}
+.qtabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+.qbar{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.prog{flex:1;min-width:160px;height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--grad2);width:0;transition:width .3s}
+.qcard{margin-bottom:16px}
+.qcard .qh{display:flex;justify-content:space-between;gap:10px;color:var(--teal);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.qcard h3{margin:.4em 0 .8em;font-size:1.08rem;line-height:1.45}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--amber)}
+.opt .l{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-weight:800;font-size:.85rem}
+.opt .why{display:block;color:var(--muted);font-size:.86rem;margin-top:4px}
+.opt.right{background:rgba(74,222,155,.14);border-color:var(--mint)}.opt.right .l{background:var(--mint);color:#06361f}
+.opt.wrong{background:rgba(255,107,139,.14);border-color:var(--coral)}.opt.wrong .l{background:var(--coral);color:#40000f}
+.opt:disabled{cursor:default}
+.expl{margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(32,178,204,.12);border:1px solid rgba(32,178,204,.35);font-size:.9rem}
+.result{text-align:center}.result .score{font-size:3.4rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.recap table{width:100%;border-collapse:collapse;font-size:.9rem}.recap th,.recap td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.recap th{color:var(--amber);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+</style>
+
+<script>
+/* ========= DATA ========= */
+// Each question: q, opts[], a (index of correct answer), e (explanation) and optional why[] (reason per option).
+const SPRINT = [
+  { q:"Which component must wrap your app so that React Router can read and change the URL in the browser?", opts:["<Routes>","<BrowserRouter>","<Route>","<Outlet>"], a:1, e:"BrowserRouter is the provider you place once at the top of the app. Routes and Route only work inside it." },
+  { q:"In React Router v6, which component replaced <Switch> from v5?", opts:["<Navigate>","<Router>","<Routes>","<Outlet>"], a:2, e:"Switch became Routes. Routes picks the best match (by specificity), not just the first match." },
+  { q:"How do you declare a route that reads the project id from URLs like /projects/7?", opts:['<Route path="/projects/{id}" />','<Route path="/projects/:id" />','<Route path="/projects/[id]" />','<Route path="/projects/*id" />'], a:1, e:"A colon prefix marks a URL parameter. useParams() then returns { id: \"7\" }." },
+  { q:"What does useParams() return for /products/42/reviews/7 and the path /products/:productId/reviews/:reviewId?", opts:['{ productId: 42, reviewId: 7 }','["42", "7"]','{ productId: "42", reviewId: "7" }','"42"'], a:2, e:"It returns an object keyed by parameter name. Every value is a string; use Number() if you need a number." },
+  { q:"Why should internal navigation use <Link> instead of <a href>?", opts:["<a href> is deprecated in React","<Link> is required for SEO","<a href> reloads the page and loses component state","<Link> loads data faster from the server"], a:2, e:"A plain anchor triggers a full document request. Link lets the router update the URL and render the new route with no reload." },
+  { q:"What extra feature does <NavLink> give you compared with <Link>?", opts:["It opens links in a new tab","It exposes an isActive state so you can style the current page","It preloads the target page","It prevents the browser Back button"], a:1, e:"NavLink knows whether its 'to' matches the current URL. Use className or style as a function of { isActive }." },
+  { q:"What does navigate(-1) do?", opts:["Goes to the first page in history","Reloads the page","Does the same as the browser Back button","Navigates to the route '-1'"], a:2, e:"navigate(-1) moves one entry back in the history stack, exactly like the Back button." },
+  { q:"After login you call navigate('/dashboard', { replace: true }). What does Back do on the dashboard?", opts:["Returns to the login page","Skips the login page and goes to the page before it","Logs the user out","Throws an error"], a:1, e:"replace overwrites the current history entry (/login) with /dashboard, so there is no login entry left to go back to." },
+  { q:"Where do you put <Outlet /> in a layout route?", opts:["Inside every child page","In index.html","At the position in the layout where the matched child route should render","Inside <BrowserRouter> next to <Routes>"], a:2, e:"Outlet is a slot. The parent layout renders first, and the matching child's element appears at the Outlet." },
+  { q:"Which hook reads and updates the query string, e.g. ?q=react&sort=price?", opts:["useParams","useLocation only","useSearchParams","useQuery"], a:2, e:"useSearchParams returns [searchParams, setSearchParams], like useState but stored in the URL." },
+  { q:"What is the role of <Route path=\"*\" element={<NotFound />} />?", opts:["It runs before every other route","It renders only when no other route matches","It redirects to the home page","It is required for BrowserRouter to work"], a:1, e:"The splat has the lowest rank, so it is the fallback for unknown URLs: your 404 page." },
+  { q:"Is a client-side ProtectedRoute real security?", opts:["Yes, the user can never see the page","Yes, if you use replace: true","No. Anything in the browser can be bypassed, so the server must verify authentication on every protected request","Only when you use NavLink"], a:2, e:"ProtectedRoute is a UX guard. Real apps verify a JWT or session cookie on the server for every protected request." },
+];
+
+const SLIDES = [
+  { topic:"The Catch-All Route", q:'What is the role of <Route path="*" element={<NotFound />} /> in React Router v6?',
+    opts:["It is checked first, before every other route","It renders only when no other route matches the URL","It redirects every unknown URL to the home page","It makes all other routes optional","It is required for BrowserRouter to work"], a:1,
+    why:["Routes are ranked by specificity, not by order alone. The splat * is the least specific path, so it never beats a more specific match.","Correct. The splat * matches anything, but because it has the lowest rank it acts as the fallback: your 404 page.","It renders the NotFound element in place; no redirect happens and the URL stays as typed.","Other routes keep their own paths. The catch-all only supplies a fallback.","BrowserRouter works without it. Without a catch-all, unknown URLs simply render nothing (and log a warning)."] },
+  { topic:"Link or Anchor?", q:"Why should internal navigation use <Link> instead of <a href>?",
+    opts:["<Link> loads pages faster from the server","<a href> is deprecated in React","<a href> reloads the whole page and loses component state; <Link> changes the URL client-side","<Link> is required for search engines",'<Link> automatically adds the "active" class'], a:2,
+    why:["<Link> avoids the server round trip entirely; it does not make the server faster.","<a href> is valid HTML and fine for external sites. It is just the wrong tool for in-app navigation.","Correct. A plain anchor triggers a full document request. <Link> intercepts the click and lets the router update the URL and render the new route.","Crawlers follow normal anchors. <Link> still renders a real <a href>; SEO depends on rendering strategy, not on Link.","That is NavLink. Link has no active state."] },
+  { topic:"What useParams Returns", q:'For the URL /projects/2 and the route path="/projects/:id", what does useParams() return?',
+    opts:["{ id: 2 }",'["2"]','"2"','{ id: "2" }','{ projects: "2" }'], a:3,
+    why:["Parameters are always strings. The number 2 would require an explicit conversion, such as Number(id).","useParams returns an object keyed by parameter name, not an array.","It returns the whole params object. You destructure the value you need: const { id } = useParams().","Correct. The key comes from the :id segment in the route path and the value is the matching URL segment as a string.","The key is the parameter name written after the colon (id), not the preceding static segment (projects)."] },
+  { topic:"Push vs Replace", q:'After login, navigate("/dashboard", { replace: true }) is called. What does the browser Back button do on the dashboard?',
+    opts:["It skips the login page and goes to the page before it","It returns to the login page","It reloads the dashboard","It throws an error","It logs the user out"], a:0,
+    why:["Correct. replace swaps the current history entry (/login) for /dashboard, so there is no /login entry left to return to.","That is what a normal push would do: it keeps /login in the history stack.","Back moves within the history stack; it does not reload the current entry.","Replacing the current entry is a normal, supported history operation.","Authentication state is not part of history. Back only changes which URL is shown."] },
+  { topic:"The Outlet Slot", q:"In a layout route, what does <Outlet /> do?",
+    opts:["It imports child components lazily","It redirects to the first child route","It prints the current URL as text","It marks the route as protected","It renders the matching child route's element at that position"], a:4,
+    why:["Lazy loading is a different feature (React.lazy). Outlet is only a placement marker for matched children.","Redirecting is done with Navigate. Outlet renders whatever child already matched the URL.","The current URL is available from useLocation; Outlet renders elements, not text of the URL.","Protection is a pattern you build (a guard component that renders Outlet or redirects). Outlet itself adds no security.","Correct. The parent element renders first, and Outlet is the slot where the child route's element appears."] },
+  { topic:"Params or Search Params?", q:"When should a filter value live in the query string (useSearchParams) rather than in component state?",
+    opts:["When the value is a secret, such as a password","When the filtered view should be shareable, bookmarkable and survive a refresh","When you want to hide the value from the user","Only when the page uses nested routes","Never: React Router ignores query strings"], a:1,
+    why:["Query strings are visible in the address bar, history and server logs; never put secrets there.","Correct. The URL is the shared state: anyone opening the link sees the same view, and a refresh keeps it.","The opposite: query parameters are fully visible and editable by the user.","Query parameters work on any route, nested or not.","useSearchParams exists precisely to read and write them."] },
+  { topic:"The Guard Component", q:"In the ProtectedRoute pattern, which element renders the child routes when the user IS authenticated?",
+    opts:['<Navigate to="/login" />','<Link to="/dashboard" />',"<Outlet />",'<NavLink to="/dashboard" />',"<BrowserRouter />"], a:2,
+    why:["That is the unauthenticated branch: it redirects away instead of showing the protected pages.","Link renders a clickable anchor; it does not render nested route elements.","Correct. The guard returns Outlet when access is allowed, so the matched child route (dashboard, profile, settings) appears in its place.","NavLink is a styled link for menus; it cannot render a child route.","BrowserRouter is the provider placed once at the top of the app, not a per-route element."] },
+  { topic:"v5 to v6", q:"Which pairing correctly maps a React Router v5 API to its v6 replacement?",
+    opts:["Switch → Navigate","useHistory → useParams","component={Home} → element={<Home />}","exact → strict","Redirect → NavLink"], a:2,
+    why:["Switch became Routes. Navigate is the replacement for Redirect.","useHistory became useNavigate; useParams reads URL parameters and already existed.","Correct. v6 takes an element (already created JSX), which also makes it easy to pass props.","v6 needs no exact prop at all: paths match exactly by default.","Redirect became Navigate. NavLink is a styled link and unrelated to redirection."] },
+  { topic:"Keeping Up With v7", q:'Your code imports from "react-router-dom" and uses Routes, Route, Link and useNavigate. What is true when you move the project to React Router v7?',
+    opts:["You must rewrite every component, because the API was replaced","Nothing may be imported from react-router-dom any more",'The APIs are the same; the recommended import moves to "react-router"',"Routes becomes Switch again","BrowserRouter is no longer supported"], a:2,
+    why:["The core API for these features is unchanged between v6 and v7; the upgrade is designed to be mostly mechanical.","react-router-dom still exists and re-exports the same APIs, so existing imports keep working.","Correct. The packages were merged: the official upgrade guide recommends importing from react-router (react-router-dom remains as a re-export).","Switch was v5. Routes is current in v6 and v7.","BrowserRouter is still supported in v7."] },
+];
+const RECAP = [["1","The catch-all route","B","path=\"*\" is the lowest-ranked fallback"],["2","Link or anchor?","C","an anchor reloads the page; Link does not"],["3","What useParams returns","D","an object of strings: { id: \"2\" }"],["4","Push vs replace","A","replace removes the login entry from history"],["5","The Outlet slot","E","renders the matching child route element"],["6","Params or search params?","B","shareable, bookmarkable, survives refresh"],["7","The guard component","C","return <Outlet /> when allowed, else <Navigate />"],["8","v5 to v6","C","component={X} becomes element={<X />}"],["9","Keeping up with v7","C","same APIs; the recommended import is react-router"]];
+
+/* ========= ENGINE ========= */
+const L = "ABCDE";
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const root = document.getElementById("quiz");
+const state = { set:"sprint", answers:{ sprint:{}, slides:{} } };
+
+function render(){
+  const data = state.set === "sprint" ? SPRINT : SLIDES;
+  const ans = state.answers[state.set];
+  const done = Object.keys(ans).length;
+  const score = data.filter((d,i)=>ans[i]===d.a).length;
+  let h = `<div class="qbar"><div class="prog"><i style="width:${done/data.length*100}%"></i></div><b>${done}/${data.length} answered</b><b style="color:var(--mint)">Score: ${score}</b><button class="btn ghost sm" id="reset">↺ Reset</button></div>`;
+  data.forEach((d,i)=>{
+    const picked = ans[i]; const locked = picked !== undefined;
+    h += `<article class="card qcard"><div class="qh"><span>${state.set==="sprint"?"Question":"Quiz"} ${i+1} / ${data.length}</span><span>${d.topic?esc(d.topic):""}</span></div><h3>${esc(d.q)}</h3>`;
+    d.opts.forEach((o,k)=>{
+      let c = "opt"; if(locked){ if(k===d.a) c+=" right"; else if(k===picked) c+=" wrong"; }
+      const why = locked && d.why ? `<span class="why">${k===d.a?"✓ ":"✗ "}${esc(d.why[k])}</span>` : "";
+      h += `<button class="${c}" data-q="${i}" data-o="${k}" ${locked?"disabled":""}><span class="l">${L[k]}</span><span>${esc(o)}${why}</span></button>`;
+    });
+    if(locked && d.e) h += `<div class="expl"><b>${picked===d.a?"Correct.":"Not quite."}</b> ${esc(d.e)}</div>`;
+    h += `</article>`;
+  });
+  if(done===data.length){
+    const pct = Math.round(score/data.length*100);
+    h += `<div class="card result"><p style="margin:0;color:var(--muted)">Final score</p><div class="score">${score} / ${data.length}</div><p>${pct>=90?"Excellent: concept mastery unlocked 🏆":pct>=70?"Solid work. Review the missed ones above.":"Keep going: re-read the lecture slides and retry."}</p></div>`;
+    if(state.set==="slides") h += `<div class="card recap" style="margin-top:16px"><h3 style="margin-top:0">Quiz recap: answers at a glance</h3><table><tr><th>Quiz</th><th>Topic</th><th>Answer</th><th>Key idea</th></tr>${RECAP.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><b>${r[2]}</b></td><td>${esc(r[3])}</td></tr>`).join("")}</table></div>`;
+  }
+  root.innerHTML = h;
+}
+root.addEventListener("click", e=>{
+  const o = e.target.closest(".opt"); if(o){ state.answers[state.set][o.dataset.q] = Number(o.dataset.o); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  if(e.target.id==="reset"){ state.answers[state.set]={}; render(); }
+});
+document.querySelectorAll(".qtabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".qtabs button").forEach(x=>x.classList.toggle("on",x===b)); state.set=b.dataset.set; render();
+}));
+render();
+</script>
+
+</main>
+<footer class="foot"><div class="wrap">© 2026 Ochilov Akhmadjon · Web Programming K0126_002 · Gachon University · <a href="../index.html">← Back to class site</a></div></footer>
+</body>
+</html>
