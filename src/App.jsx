@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { featuredProject, filters, getProjectUrl, weeks } from "./data/weeks.js";
 import { useCountUp, useTypingEffect } from "./hooks.js";
 import { useTheme } from "./context/ThemeContext.jsx";
@@ -17,6 +17,7 @@ function readSavedFilter() {
 }
 
 export default function App() {
+  const location = useLocation();
   const [filter, setFilter] = useState(readSavedFilter);
   const [search, setSearch] = useState("");
   const [activeSection, setActiveSection] = useState("weeks");
@@ -30,6 +31,17 @@ export default function App() {
   useEffect(() => {
     window.localStorage.setItem(FILTER_STORAGE_KEY, filter);
   }, [filter]);
+
+  useEffect(() => {
+    const sectionId = location.pathname.slice(1);
+    const target = document.getElementById(sectionId);
+    if (!target) return undefined;
+
+    const frame = window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname]);
 
   useEffect(() => {
     const sections = ["weeks", "featured", "about", "contact"]
@@ -71,10 +83,10 @@ export default function App() {
 
   return (
     <>
-      <Link className="skip-link" to={{ pathname: "/", hash: "#main-content" }}>Skip to main content</Link>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="hero" id="top">
         <nav className="site-nav shell" aria-label="Main navigation">
-          <Link className="brand" to={{ pathname: "/", hash: "#top" }}>OA<span>.</span></Link>
+          <a className="brand" href="#top">OA<span>.</span></a>
           <div className="nav-links">
             {[
               ["weeks", "Learning trail"],
@@ -82,14 +94,14 @@ export default function App() {
               ["about", "About"],
               ["contact", "Contact"]
             ].map(([id, label]) => (
-              <Link
-                to={{ pathname: "/", hash: `#${id}` }}
+              <a
+                href={`#${id}`}
                 key={id}
                 className={activeSection === id ? "active" : ""}
                 aria-current={activeSection === id ? "location" : undefined}
               >
                 {label}
-              </Link>
+              </a>
             ))}
           </div>
           <button
@@ -114,7 +126,7 @@ export default function App() {
               I’m Ochilov Akhmadjon, a web programming student at Gachon University.
               I learn by turning lessons into pages, experiments, and projects that work.
             </p>
-            <Link className="button button-light" to={{ pathname: "/", hash: "#weeks" }}>Explore the weeks <span aria-hidden="true">↓</span></Link>
+            <a className="button button-light" href="#weeks">Explore the weeks <span aria-hidden="true">↓</span></a>
           </div>
           <div className="hero-note" aria-hidden="true">
             <span>LEARNING IN PUBLIC</span>
@@ -281,7 +293,7 @@ export default function App() {
       </main>
 
       <footer className="site-footer shell">
-        <Link className="brand footer-brand" to={{ pathname: "/", hash: "#top" }}>OA<span>.</span></Link>
+        <a className="brand footer-brand" href="#top">OA<span>.</span></a>
         <p>Built with curiosity · Web Programming</p>
         <div className="footer-links">
           <a href={GITHUB} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>

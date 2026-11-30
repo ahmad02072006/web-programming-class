@@ -74,9 +74,9 @@ export default function WeekPage() {
     <main className="week-page-shell">
       <header className="week-page-hero">
         <div className="week-page-hero-inner shell">
-          <Link className="week-back-link" to={{ pathname: "/", hash: "#weeks" }}>
+          <a className="week-back-link" href="#weeks">
             <span aria-hidden="true">←</span> Back to all weeks
-          </Link>
+          </a>
           <p className="section-kicker">{week.number}</p>
           <h1>{week.title}</h1>
           <p className="week-page-description">{week.description}</p>
