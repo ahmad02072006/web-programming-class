@@ -188,6 +188,18 @@ export const weeks = [
     learned: ["Keep form values in React state", "Validate data before submission", "Communicate field errors accessibly"],
     code: 'const [name, setName] = useState("");\n<input value={name} onChange={(event) => setName(event.target.value)} />',
     links: [{ label: "Controlled form projects", href: "week-13-1/index.html" }]
+  },
+  {
+    id: "week-13-2",
+    number: "Week 13_2",
+    title: "React Router & Navigation",
+    description: "Explore five tasks covering routes, links, URL parameters, nested layouts, navigation, and protected routes.",
+    category: "React",
+    tags: ["React", "React Router", "Navigation"],
+    learned: ["Navigate between pages without reloads", "Read route and query parameters", "Build nested layouts and protected routes"],
+    code: '<Routes>\n  <Route path="/projects/:id" element={<ProjectDetail />} />\n</Routes>',
+    links: [{ label: "React Router & Navigation tasks", href: "week13_2/index.html" }],
+    openDirectly: true
   }
 ];
 

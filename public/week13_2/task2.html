@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1024">
+<title>Course Catalog Router App | Ochilov Akhmadjon · Week 13_2</title>
+<link rel="stylesheet" href="assets/style.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@remix-run/router@1.19.2/dist/router.umd.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router@6.26.2/dist/umd/react-router.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router-dom@6.26.2/dist/umd/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(typeof React==="undefined"){var r=document.getElementById("root");if(r)r.innerHTML='<div class="note">Could not load React from the CDN. Check your internet connection and reload.</div>';}});</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="dot">⚡</span><span>Ochilov Akhmadjon<small>WEEK 13_2 · FRIDAY · WEB PROGRAMMING</small></span></a>
+  <nav class="tasknav" aria-label="Week 13_2 tasks"><a href="index.html" class="">Hub</a><a href="task1.html" class="">Task 1</a><a href="task2.html" class="on">Task 2</a><a href="task3.html" class="">Task 3</a><a href="task4.html" class="">Task 4</a><a href="task5.html" class="">Task 5</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="hero"><span class="eyebrow">Video Lecture · Slide 13 · 30%</span><h1 class="title">Task 2: <span>Course Catalog Router App</span></h1><p class="lead">Home, a list of 5 courses, /courses/:id detail pages, About, a 404 and a navbar that highlights the active link.</p></div>
+<section class="block">
+  <h2 class="sec">Live app</h2>
+  <div class="note" style="margin-bottom:14px">Course Catalog SPA: <code class="i">/</code> · <code class="i">/courses</code> · <code class="i">/courses/:id</code> · <code class="i">/about</code> · <code class="i">*</code> (404). The navbar highlights the active link (bonus).</div>
+  <div id="root"></div>
+</section>
+
+<section class="block">
+  <h2 class="sec">Requirements checklist</h2>
+  <div class="grid">
+    <div class="card"><span class="pill ok">✓</span> Home with welcome message and links to Courses and About</div>
+    <div class="card"><span class="pill ok">✓</span> Courses list of 5 (title, instructor, link to detail)</div>
+    <div class="card"><span class="pill ok">✓</span> <code class="i">/courses/:id</code> detail page via <code class="i">useParams</code></div>
+    <div class="card"><span class="pill ok">✓</span> About page · 404 with link home · active <code class="i">NavLink</code></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2 class="sec">Key code</h2>
+<pre class="code">const courses = [
+  { id: 1, title: 'Web Programming',  instructor: 'Dr. Toshpulatov', credits: 3 },
+  { id: 2, title: 'Database Systems', instructor: 'Dr. Kim',         credits: 3 },
+  { id: 3, title: 'Mobile App Dev',   instructor: 'Dr. Lee',         credits: 2 },
+  { id: 4, ... }, { id: 5, ... }   // see the live source of this page
+];
+
+function CourseDetail() {
+  const { id } = useParams();
+  const course = courses.find(c =&gt; c.id === Number(id));  // id is a string!
+  if (!course) return &lt;p&gt;Course not found. &lt;Link to="/courses"&gt;Back&lt;/Link&gt;&lt;/p&gt;;
+  ...
+}</pre>
+</section>
+
+<style>
+.cc{font-family:"Segoe UI",system-ui,sans-serif;color:#1c1f3d;background:#fffaf2;min-height:520px;display:flex;flex-direction:column}
+.cc nav{display:flex;gap:6px;align-items:center;padding:12px 20px;background:#1f2352;flex-wrap:wrap}
+.cc nav b{color:#ffc857;margin-right:auto}
+.cc nav a{color:#c8ccff;text-decoration:none;padding:6px 14px;border-radius:8px;font-weight:600;font-size:.92rem}
+.cc nav a:hover{background:rgba(255,255,255,.1)}
+.cc nav a.active{background:#ffc857;color:#1f2352}
+.cc main{padding:26px 24px;flex:1}
+.cc h1{margin:.1em 0 .4em}
+.cc .welcome{background:linear-gradient(135deg,#20b2cc,#8b7bff);color:#fff;border-radius:18px;padding:32px}
+.cc .welcome .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cc .cbtn{display:inline-block;background:#fff;color:#1f2352;padding:8px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.cc .cbtn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+.cc ul.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cc ul.list li{background:#fff;border:1px solid #f0e3cc;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 5px 14px rgba(31,35,82,.06)}
+.cc .badge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--c,#8b7bff)}
+.cc ul.list .t{flex:1}.cc ul.list .t b{display:block}.cc ul.list .t span{color:#6a6f99;font-size:.88rem}
+.cc ul.list a{color:#6c5ce7;font-weight:700;text-decoration:none}
+.cc dl{display:grid;grid-template-columns:140px 1fr;gap:8px 12px;background:#fff;border-radius:14px;padding:18px;border:1px solid #f0e3cc}
+.cc dt{color:#8a7f66;font-weight:600}.cc dd{margin:0}
+.cc footer{padding:12px;text-align:center;font-size:.8rem;color:#8a7f66;border-top:1px solid #f0e3cc}
+.cc .big404{font-size:5rem;margin:0;font-weight:900;color:#ff6b8b}
+</style>
+
+<script type="text/babel" data-presets="react">
+const { HashRouter, Routes, Route, NavLink, Link, useParams, useLocation, useNavigate } = ReactRouterDOM;
+
+const courses = [
+  { id: 1, title: "Web Programming",  instructor: "Dr. Toshpulatov", credits: 3, level: "Intermediate", color: "#8b7bff", about: "HTML, CSS, JavaScript and React: from static pages to routed single-page apps." },
+  { id: 2, title: "Database Systems", instructor: "Dr. Kim",         credits: 3, level: "Intermediate", color: "#20b2cc", about: "Relational modelling, SQL queries, normalisation and transactions." },
+  { id: 3, title: "Mobile App Dev",   instructor: "Dr. Lee",         credits: 2, level: "Intermediate", color: "#ff6b8b", about: "Building cross-platform mobile apps with components, navigation and device APIs." },
+  { id: 4, title: "Data Structures",  instructor: "Dr. Park",        credits: 3, level: "Beginner",     color: "#f4a62a", about: "Arrays, lists, stacks, queues, trees, graphs and their complexity." },
+  { id: 5, title: "Computer Networks",instructor: "Dr. Choi",        credits: 3, level: "Advanced",     color: "#2fb67c", about: "How the internet works: HTTP, TCP/IP, DNS and network security basics." },
+];
+
+function Shell({ children }) {
+  const cls = ({ isActive }) => (isActive ? "active" : "");
+  return (
+    <div className="cc">
+      <nav>
+        <b>🎓 CourseCatalog</b>
+        <NavLink to="/" end className={cls}>Home</NavLink>
+        <NavLink to="/courses" className={cls}>Courses</NavLink>
+        <NavLink to="/about" className={cls}>About</NavLink>
+      </nav>
+      <main>{children}</main>
+      <footer>Course Catalog · Week 13 Friday · React Router v6</footer>
+    </div>
+  );
+}
+
+const Home = () => (
+  <Shell>
+    <div className="welcome">
+      <h1>Welcome to the Course Catalog</h1>
+      <p>Browse {courses.length} courses and open any one to see its full details.</p>
+      <div className="row">
+        <Link className="cbtn" to="/courses">Browse Courses</Link>
+        <Link className="cbtn alt" to="/about">About</Link>
+      </div>
+    </div>
+  </Shell>
+);
+
+const Courses = () => (
+  <Shell>
+    <h1>Courses</h1>
+    <ul className="list">
+      {courses.map(c => (
+        <li key={c.id} style={{ "--c": c.color }}>
+          <span className="badge">{c.id}</span>
+          <div className="t"><b>{c.title}</b><span>{c.instructor}</span></div>
+          <Link to={`/courses/${c.id}`}>Details →</Link>
+        </li>
+      ))}
+    </ul>
+  </Shell>
+);
+
+function CourseDetail() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const c = courses.find(x => x.id === Number(id));
+  return (
+    <Shell>
+      {!c ? (
+        <><h1>Course not found</h1><p>No course with id "{id}".</p><Link to="/courses">← Back to courses</Link></>
+      ) : (
+        <>
+          <h1>{c.title}</h1>
+          <dl>
+            <dt>Course ID</dt><dd>{c.id} <small style={{ color: "#8a7f66" }}>(from URL param <code>:id</code>)</small></dd>
+            <dt>Instructor</dt><dd>{c.instructor}</dd>
+            <dt>Credits</dt><dd>{c.credits}</dd>
+            <dt>Level</dt><dd>{c.level}</dd>
+            <dt>About</dt><dd>{c.about}</dd>
+          </dl>
+          <p style={{ display: "flex", gap: 14 }}>
+            <Link to="/courses">← All courses</Link>
+            <a href="#back" onClick={e => { e.preventDefault(); navigate(-1); }}>Go back</a>
+          </p>
+        </>
+      )}
+    </Shell>
+  );
+}
+
+const About = () => (
+  <Shell>
+    <h1>About</h1>
+    <p>This single-page app is the Week 13 Friday practice challenge. Navigation never reloads the page; React Router swaps the component and the navbar highlights the active link.</p>
+  </Shell>
+);
+
+function NotFound() {
+  const { pathname } = useLocation();
+  return (
+    <Shell>
+      <div style={{ textAlign: "center", padding: 20 }}>
+        <p className="big404">404</p>
+        <h2>Page Not Found</h2>
+        <p>Nothing lives at <code>{pathname}</code>.</p>
+        <Link to="/">← Back to Home</Link>
+      </div>
+    </Shell>
+  );
+}
+
+function Bar() {
+  const loc = useLocation(); const navigate = useNavigate();
+  return (
+    <div className="bar">
+      <div className="lights"><i></i><i></i><i></i></div>
+      <button className="nb" onClick={() => navigate(-1)} aria-label="Back">◀</button>
+      <button className="nb" onClick={() => navigate(1)} aria-label="Forward">▶</button>
+      <div className="url">https://course-catalog.dev{loc.pathname}</div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div className="frame">
+      <Bar />
+      <div className="screen">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:id" element={<CourseDetail />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<HashRouter><App /></HashRouter>);
+</script>
+
+</main>
+<footer class="foot"><div class="wrap">© 2026 Ochilov Akhmadjon · Web Programming K0126_002 · Gachon University · <a href="../index.html">← Back to class site</a></div></footer>
+</body>
+</html>

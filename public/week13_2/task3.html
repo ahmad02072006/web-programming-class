@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1024">
+<title>Study Guide Exercises 1-4 | Ochilov Akhmadjon · Week 13_2</title>
+<link rel="stylesheet" href="assets/style.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@remix-run/router@1.19.2/dist/router.umd.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router@6.26.2/dist/umd/react-router.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-router-dom@6.26.2/dist/umd/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(typeof React==="undefined"){var r=document.getElementById("root");if(r)r.innerHTML='<div class="note">Could not load React from the CDN. Check your internet connection and reload.</div>';}});</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="dot">⚡</span><span>Ochilov Akhmadjon<small>WEEK 13_2 · FRIDAY · WEB PROGRAMMING</small></span></a>
+  <nav class="tasknav" aria-label="Week 13_2 tasks"><a href="index.html" class="">Hub</a><a href="task1.html" class="">Task 1</a><a href="task2.html" class="">Task 2</a><a href="task3.html" class="on">Task 3</a><a href="task4.html" class="">Task 4</a><a href="task5.html" class="">Task 5</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="hero"><span class="eyebrow">Study Guide · 20%</span><h1 class="title">Task 3: <span>Study Guide Exercises 1-4</span></h1><p class="lead">Interactive demos and solutions: Link vs anchor, two URL params, replace after submit, and the Outlet slot.</p></div>
+<section class="block">
+  <h2 class="sec">Study Guide · Practice Exercises 1–4</h2>
+  <p class="lead" style="margin-bottom:14px">Each exercise has the statement, an interactive demo you can poke at, and the solution. The tabs are real <code class="i">NavLink</code> routes.</p>
+  <div id="root"></div>
+</section>
+
+<style>
+.sg{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.sg .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.sg .tabs a{text-decoration:none;color:var(--muted);padding:8px 16px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:.9rem}
+.sg .tabs a.active{background:var(--grad);color:#fff;border-color:transparent}
+.sg h3{margin:.2em 0 .4em;font-size:1.25rem}
+.sg .q{background:rgba(255,255,255,.06);border-left:4px solid var(--amber);padding:12px 16px;border-radius:10px;margin-bottom:16px}
+.sg .demo{background:#fff;color:#1a1d3a;border-radius:14px;padding:18px;margin:14px 0}
+.sg .demo button,.sg .demo a.lk{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:#6c5ce7;color:#fff;text-decoration:none;display:inline-block;margin:4px 6px 4px 0}
+.sg .demo button.alt,.sg .demo a.alt{background:#ff6b8b}
+.sg .demo button.neutral{background:#e8eaff;color:#2a2d5c}
+.sg .big{font-size:2.2rem;font-weight:800;color:#6c5ce7}
+.sg .stack{display:flex;flex-direction:column-reverse;gap:6px;margin:10px 0;max-width:340px}
+.sg .stack div{padding:6px 12px;border-radius:8px;background:#eef0ff;font-family:var(--mono);font-size:.84rem;border:1px solid #d6d9f5}
+.sg .stack div.cur{background:#6c5ce7;color:#fff}
+.sg .slot{border:2px dashed #ff6b8b;border-radius:12px;padding:14px;background:#fff5f8;margin:8px 0}
+.sg .lay{border:1px solid #d6d9f5;border-radius:12px;overflow:hidden}
+.sg .lay>div.n,.sg .lay>div.f{background:#2b2f6b;color:#fff;padding:8px 14px;font-size:.85rem}
+.sg .lay>div.f{background:#3a3f86}
+.sg .kv{font-family:var(--mono);background:#0a0b1c;color:#9ef0c2;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.88rem}
+</style>
+
+<script type="text/babel" data-presets="react">
+const { HashRouter, Routes, Route, NavLink, Link, Outlet, Navigate, useParams, useNavigate, useLocation, useNavigationType } = ReactRouterDOM;
+const { useState, useEffect, useRef } = React;
+
+const Solution = ({ children, code }) => (
+  <details className="ans">
+    <summary>Show answer</summary>
+    <div style={{ marginTop: 10 }}>{children}</div>
+    <pre className="code">{code}</pre>
+  </details>
+);
+
+/* ---------- Exercise 1: Link vs anchor ---------- */
+function Ex1() {
+  const [count, setCount] = useState(0);
+  const loc = useLocation();
+  return (
+    <>
+      <h3>Exercise 1 · Link vs anchor tag</h3>
+      <div className="q">What does <code className="i">&lt;Link to="/profile"&gt;</code> do differently from <code className="i">&lt;a href="/profile"&gt;</code> in a React SPA?</div>
+      <div className="demo">
+        <p>Component state: <span className="big">{count}</span> <button onClick={() => setCount(count + 1)}>+1</button></p>
+        <p><b>1.</b> Raise the counter, then click each link:</p>
+        <Link className="lk" to="/ex1?via=link">&lt;Link&gt; to this page</Link>
+        <a className="lk alt" href={window.location.pathname}>&lt;a href&gt; (full reload)</a>
+        <div className="kv">current route: {loc.pathname}{loc.search}</div>
+        <p style={{ margin: 0 }}><span className="pill ok">Link</span> counter survives (no reload). <span className="pill bad">a href</span> page reloads and the counter resets to 0.</p>
+      </div>
+      <Solution code={`<Link to="/profile">Profile</Link>   // client-side, state kept
+<a href="/profile">Profile</a>       // full reload, state lost`}>
+        <p><code className="i">&lt;Link&gt;</code> uses the History API to change the URL and re-render only the matched component: no page reload, no network request, React state preserved. <code className="i">&lt;a href&gt;</code> triggers a full browser navigation: a new HTTP request, <code className="i">index.html</code> is fetched and parsed again, and all React state is lost.</p>
+      </Solution>
+    </>
+  );
+}
+
+/* ---------- Exercise 2: two URL params ---------- */
+function ReviewDetail() {
+  const { productId, reviewId } = useParams();
+  return (
+    <div className="kv">
+      <div>const {"{ productId, reviewId }"} = useParams()</div>
+      <div>productId = "{productId}" ({typeof productId}) · reviewId = "{reviewId}" ({typeof reviewId})</div>
+      <div>Number(productId) + 1 = {Number(productId) + 1}</div>
+      <h4 style={{ color: "#fff", margin: "8px 0 0" }}>Review {reviewId} for Product {productId}</h4>
+    </div>
+  );
+}
+function Ex2() {
+  return (
+    <>
+      <h3>Exercise 2 · Reading two URL parameters</h3>
+      <div className="q">For the route <code className="i">/products/:productId/reviews/:reviewId</code>, write the <code className="i">useParams</code> call that reads both parameters.</div>
+      <div className="demo">
+        <p>Pick a URL (the route below matches it):</p>
+        <Link className="lk" to="/ex2/products/42/reviews/7">/products/42/reviews/7</Link>
+        <Link className="lk" to="/ex2/products/5/reviews/19">/products/5/reviews/19</Link>
+        <Link className="lk alt" to="/ex2/products/abc/reviews/x1">/products/abc/reviews/x1</Link>
+        <Routes>
+          <Route path="products/:productId/reviews/:reviewId" element={<ReviewDetail />} />
+          <Route path="*" element={<p style={{ color: "#6a6f99" }}>Choose a link to see <code>useParams()</code> output.</p>} />
+        </Routes>
+      </div>
+      <Solution code={`import { useParams } from 'react-router-dom'
+
+function ReviewDetail() {
+  const { productId, reviewId } = useParams()
+  // /products/42/reviews/7 → productId="42", reviewId="7"
+  return <h2>Review {reviewId} for Product {productId}</h2>
+}`}>
+        <p><code className="i">useParams</code> returns an object keyed by the names after the colons. Values are always strings, so use <code className="i">Number(productId)</code> if you need a number.</p>
+      </Solution>
+    </>
+  );
+}
+
+/* ---------- Exercise 3: push vs replace ---------- */
+function useHistoryTracker() {
+  const loc = useLocation(); const type = useNavigationType();
+  const st = useRef({ entries: [], idx: -1 });
+  const [, force] = useState(0);
+  useEffect(() => {
+    const s = st.current; const e = { key: loc.key, path: loc.pathname };
+    if (s.idx === -1) { s.entries = [e]; s.idx = 0; }
+    else if (type === "PUSH") { s.entries = [...s.entries.slice(0, s.idx + 1), e]; s.idx++; }
+    else if (type === "REPLACE") { s.entries = s.entries.map((x, i) => (i === s.idx ? e : x)); }
+    else { const i = s.entries.findIndex(x => x.key === loc.key); if (i >= 0) s.idx = i; }
+    force(n => n + 1);
+  }, [loc.key]);
+  return st.current;
+}
+function Ex3() {
+  const navigate = useNavigate(); const loc = useLocation();
+  const h = useHistoryTracker();
+  const onForm = loc.pathname === "/ex3";
+  return (
+    <>
+      <h3>Exercise 3 · Redirect without a back-button return</h3>
+      <div className="q">After a successful form submission, redirect to <code className="i">/success</code> so the user can't return to the form with the browser back button. What navigation call do you make?</div>
+      <div className="demo">
+        <p><b>Fake form page:</b> start at <code>/ex3</code>, submit, then press the browser's Back button (or ◀ below).</p>
+        {onForm && (
+          <>
+            <button onClick={() => navigate("/ex3/success")}>Submit → navigate('/success') (push)</button>
+            <button className="alt" onClick={() => navigate("/ex3/success", { replace: true })}>Submit → navigate('/success', {"{ replace: true }"})</button>
+          </>
+        )}
+        {!onForm && (
+          <>
+            <p><span className="pill ok">✓ Submitted!</span> You are on <code>{loc.pathname}</code>.</p>
+            <button className="neutral" onClick={() => navigate(-1)}>◀ Back</button>
+            <button className="neutral" onClick={() => navigate("/ex3", { replace: true })}>Reset demo</button>
+          </>
+        )}
+        <p style={{ margin: "10px 0 2px" }}>History stack (this demo, newest on top):</p>
+        <div className="stack">
+          {h.entries.map((e, i) => <div key={e.key + i} className={i === h.idx ? "cur" : ""}>{e.path}{i === h.idx ? "  ← you are here" : ""}</div>)}
+        </div>
+        <p style={{ margin: 0, color: "#6a6f99", fontSize: ".9rem" }}>With <b>push</b> the form stays below the success page, so Back returns to it. With <b>replace</b> the form entry is overwritten, so Back skips it.</p>
+      </div>
+      <Solution code={`const navigate = useNavigate()
+
+// After successful submit:
+navigate('/success', { replace: true })`}>
+        <p><code className="i">replace: true</code> overwrites the current history entry instead of adding a new one, so the browser's Back button skips the form page.</p>
+      </Solution>
+    </>
+  );
+}
+
+/* ---------- Exercise 4: Outlet ---------- */
+function DemoLayout() {
+  return (
+    <div className="lay">
+      <div className="n">&lt;Navbar /&gt; (shown on every page)</div>
+      <div style={{ padding: 14 }}>
+        <div className="slot"><b style={{ color: "#ff6b8b" }}>&lt;Outlet /&gt;</b> → child route renders here:
+          <div style={{ marginTop: 8 }}><Outlet /></div>
+        </div>
+      </div>
+      <div className="f">&lt;Footer /&gt; (shown on every page)</div>
+    </div>
+  );
+}
+function Ex4() {
+  return (
+    <>
+      <h3>Exercise 4 · Purpose of &lt;Outlet /&gt;</h3>
+      <div className="q">What is the purpose of the <code className="i">&lt;Outlet /&gt;</code> component, and where does it go?</div>
+      <div className="demo">
+        <p>Switch the child route. The navbar and footer never change; only the Outlet slot does.</p>
+        <Link className="lk" to="/ex4">index</Link>
+        <Link className="lk" to="/ex4/about">about</Link>
+        <Link className="lk" to="/ex4/projects">projects</Link>
+        <div style={{ marginTop: 10 }}>
+          <Routes>
+            <Route element={<DemoLayout />}>
+              <Route index element={<b>🏠 Home (index route)</b>} />
+              <Route path="about" element={<b>👤 About page</b>} />
+              <Route path="projects" element={<b>📁 Projects page</b>} />
+            </Route>
+          </Routes>
+        </div>
+      </div>
+      <Solution code={`function Layout() {
+  return (
+    <>
+      <Navbar />
+      <main><Outlet /></main>   {/* matched child renders here */}
+      <Footer />
+    </>
+  )
+}`}>
+        <p><code className="i">&lt;Outlet /&gt;</code> is a placeholder inside a parent layout component that marks where React Router renders the matched child route's element. It usually sits between shared elements such as a Navbar and a Footer.</p>
+      </Solution>
+    </>
+  );
+}
+
+function App() {
+  const cls = ({ isActive }) => (isActive ? "active" : "");
+  return (
+    <div className="sg">
+      <div className="tabs">
+        <NavLink to="/ex1" className={cls}>Ex 1 · Link vs a</NavLink>
+        <NavLink to="/ex2" className={cls}>Ex 2 · useParams</NavLink>
+        <NavLink to="/ex3" className={cls}>Ex 3 · replace</NavLink>
+        <NavLink to="/ex4" className={cls}>Ex 4 · Outlet</NavLink>
+      </div>
+      <Routes>
+        <Route path="/" element={<Navigate to="/ex1" replace />} />
+        <Route path="/ex1" element={<Ex1 />} />
+        <Route path="/ex2/*" element={<Ex2 />} />
+        <Route path="/ex3/*" element={<Ex3 />} />
+        <Route path="/ex4/*" element={<Ex4 />} />
+        <Route path="*" element={<p>Unknown exercise. <Link to="/ex1">Start at Exercise 1</Link></p>} />
+      </Routes>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<HashRouter><App /></HashRouter>);
+</script>
+
+</main>
+<footer class="foot"><div class="wrap">© 2026 Ochilov Akhmadjon · Web Programming K0126_002 · Gachon University · <a href="../index.html">← Back to class site</a></div></footer>
+</body>
+</html>
