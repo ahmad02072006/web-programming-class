@@ -1,10 +1,12 @@
 import PropTypes from "prop-types";
 function FilterBar({ options, selected, onSelect }) {
   return (
-    <div className="filter-bar">
+    <div className="filter-bar" role="group" aria-label="Filter by tag">
       {options.map((opt) => (
         <button
           key={opt}
+          type="button"
+          aria-pressed={opt === selected}
           onClick={() => onSelect(opt)}
           className={opt === selected ? "active" : ""}
         >

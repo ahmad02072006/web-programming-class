@@ -12,6 +12,7 @@ body { font-family: sans-serif; background: var(--bg); color: var(--text); margi
 .hero h1 { margin: 8px 0; }
 .hero p { color: var(--muted); }
 .theme-toggle { position: absolute; right: 0; top: 0; padding: 6px 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 20px; cursor: pointer; }
+.search-label { display: block; color: var(--muted); font-size: 14px; }
 .search { width: 100%; box-sizing: border-box; padding: 10px 14px; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-size: 16px; }
 .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .filter-bar button { padding: 8px 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 20px; cursor: pointer; }
@@ -28,7 +29,7 @@ body { font-family: sans-serif; background: var(--bg); color: var(--text); margi
 .badge { align-self: flex-start; font-size: 12px; font-weight: bold; color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--accent); color: var(--accent); }
-.links { display: flex; gap: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn { padding: 6px 12px; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); text-decoration: none; font-size: 14px; }
 .btn.primary { background: var(--accent); color: #fff; }
 .footer { text-align: center; color: var(--muted); margin-top: 40px; font-size: 14px; }
