@@ -1,0 +1,67 @@
+export const projects = [
+  {
+    id: "apiatlas",
+    title: "APIATLAS",
+    description:
+      "A project from my web programming coursework and a highlight of my ongoing learning journey.",
+    category: "JavaScript",
+    week: 1,
+    image: "terminal",
+    liveUrl: null,
+    repoUrl: "https://github.com/ahmad02072006/test-main-2",
+    label: "COURSEWORK · 01",
+    tags: ["Coursework", "API"],
+  },
+  {
+    id: "python-projects",
+    title: "Python Projects",
+    description:
+      "A collection of my Python projects, experiments, and practical exercises.",
+    category: "Python",
+    week: 2,
+    image: "data",
+    liveUrl: null,
+    repoUrl: "https://github.com/ahmad02072006/Python-Projects",
+    label: "PYTHON · 02",
+    tags: ["Python", "Learning"],
+  },
+  {
+    id: "web-programming-class",
+    title: "Web Programming Class",
+    description:
+      "A collection of weekly web programming exercises and projects, including the APIATLAS submission.",
+    category: "HTML",
+    week: 3,
+    image: "web",
+    liveUrl: null,
+    repoUrl: "https://github.com/ahmad02072006/web-programming-class",
+    label: "WEB DEVELOPMENT · 03",
+    tags: ["HTML", "CSS", "Coursework"],
+  },
+  {
+    id: "book-search",
+    title: "Book Search",
+    description:
+      "Search a large book catalog, discover your next read, and build a personal reading shelf.",
+    category: "HTML",
+    week: 4,
+    image: "book",
+    liveUrl: null,
+    repoUrl: "https://github.com/ahmad02072006/webpro-book-search",
+    label: "SEARCH APP · 04",
+    tags: ["Search", "Books", "Web app"],
+  },
+  {
+    id: "introduction",
+    title: "Introduction",
+    description:
+      "An introductory web programming assignment exploring the fundamentals of building for the web.",
+    category: "HTML",
+    week: 9,
+    image: "intro",
+    liveUrl: null,
+    repoUrl: "https://github.com/ahmad02072006/webpro-w9",
+    label: "COURSEWORK · 05",
+    tags: ["Web programming", "Coursework"],
+  },
+];

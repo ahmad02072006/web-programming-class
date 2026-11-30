@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a14">
+  <meta name="description" content="Ochilov Akhmadjon — Web Programming student, Week 9 assignment.">
+  <title>WebPro Week 10 | Ochilov Akhmadjon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Theme tokens: update these values to customize the page colors. */
+    :root {
+      color-scheme: dark;
+      --bg: #080a14;
+      --bg-deep: #04050b;
+      --bg-end: #10091d;
+      --text: #f2f5ff;
+      --muted: #b0b9d1;
+      --cyan: #54efff;
+      --purple: #b38cff;
+      --blue: #638bff;
+      --glass: rgba(15, 20, 39, 0.72);
+      --glass-strong: rgba(13, 17, 33, 0.88);
+      --line: rgba(147, 177, 255, 0.2);
+      --shadow: rgba(0, 0, 0, 0.28);
+      --font-heading: "Orbitron", "Trebuchet MS", sans-serif;
+      --font-body: "Inter", "Segoe UI", sans-serif;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #edf2ff;
+      --bg-deep: #dce5fb;
+      --bg-end: #e8e1fb;
+      --text: #15203c;
+      --muted: #4a5876;
+      --cyan: #007f9e;
+      --purple: #7140bd;
+      --blue: #315dc5;
+      --glass: rgba(255, 255, 255, 0.74);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --line: rgba(63, 85, 145, 0.22);
+      --shadow: rgba(39, 55, 100, 0.13);
+    }
+
+    /* Base layout and animated ambient background. */
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      overflow-x: hidden;
+      margin: 0;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-deep) 58%, var(--bg-end) 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      transition: background-color 250ms ease, color 250ms ease;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: -2;
+      width: min(52vw, 620px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      content: "";
+      filter: blur(90px);
+      opacity: 0.24;
+      pointer-events: none;
+      animation: orb-drift 24s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      top: -18%;
+      left: -17%;
+      background: var(--blue);
+    }
+
+    body::after {
+      right: -17%;
+      bottom: -28%;
+      background: var(--purple);
+      animation-delay: -12s;
+    }
+
+    #particle-canvas {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      z-index: -2;
+      top: 43%;
+      left: 67%;
+      width: min(34vw, 390px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--cyan);
+      filter: blur(100px);
+      opacity: 0.13;
+      pointer-events: none;
+      animation: orb-drift 30s ease-in-out infinite alternate-reverse;
+    }
+
+    /* The translucent header keeps controls readable above the canvas. */
+    .site-header {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px max(24px, calc((100vw - 1060px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: var(--glass-strong);
+      box-shadow: 0 8px 32px var(--shadow), 0 1px 18px rgba(84, 239, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: 0.83rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .theme-toggle {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--glass);
+      color: var(--text);
+      font: 600 0.82rem var(--font-body);
+      cursor: pointer;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(84, 239, 255, 0.16);
+    }
+
+    .theme-toggle:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    main {
+      width: min(100% - 40px, 920px);
+      flex: 1;
+      margin: clamp(32px, 7vh, 76px) auto 48px;
+    }
+
+    /* Glass cards share a restrained glow and pointer-driven 3D tilt. */
+    .hero,
+    .card {
+      border: 1px solid var(--line);
+      background: var(--glass);
+      box-shadow: 0 18px 54px var(--shadow), inset 0 1px rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transform-style: preserve-3d;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 250ms ease;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 56px) 24px;
+      border-radius: 24px;
+      text-align: center;
+      animation: slide-up 750ms 100ms both;
+    }
+
+    .hero::before {
+      position: absolute;
+      top: 0;
+      left: 18%;
+      width: 64%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+      content: "";
+      opacity: 0.85;
+    }
+
+    .hero:hover,
+    .card:hover {
+      border-color: color-mix(in srgb, var(--cyan) 55%, var(--purple));
+      box-shadow: 0 24px 64px var(--shadow), 0 0 28px rgba(84, 239, 255, 0.1);
+    }
+
+    .avatar {
+      position: relative;
+      display: grid;
+      width: 102px;
+      aspect-ratio: 1;
+      place-items: center;
+      margin: 0 auto 24px;
+      border: 1px solid rgba(84, 239, 255, 0.35);
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(84, 239, 255, 0.19), rgba(179, 140, 255, 0.2));
+      box-shadow: inset 0 0 24px rgba(84, 239, 255, 0.12), 0 0 34px rgba(99, 139, 255, 0.17);
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .avatar::before {
+      position: absolute;
+      inset: -8px;
+      border: 2px solid transparent;
+      border-top-color: var(--cyan);
+      border-right-color: var(--purple);
+      border-radius: 50%;
+      content: "";
+      filter: drop-shadow(0 0 7px var(--cyan));
+      animation: ring-spin 8s linear infinite;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      background: linear-gradient(100deg, var(--cyan), #d7ceff 55%, var(--purple));
+      background-clip: text;
+      color: transparent;
+      font-family: var(--font-heading);
+      font-size: clamp(1.45rem, 4vw, 2.45rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      -webkit-background-clip: text;
+    }
+
+    .subtitle {
+      min-height: 1.7em;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+    }
+
+    .typing-text {
+      display: inline-block;
+      overflow: hidden;
+      width: 0;
+      border-right: 2px solid var(--cyan);
+      vertical-align: bottom;
+      white-space: nowrap;
+      animation: typing 2.2s steps(23, end) 400ms forwards, caret-blink 750ms step-end infinite;
+    }
+
+    .date {
+      display: inline-block;
+      margin: 0;
+      padding: 6px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(84, 239, 255, 0.06);
+      color: var(--cyan);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+      perspective: 1000px;
+    }
+
+    .card {
+      min-height: 132px;
+      padding: 22px;
+      border-radius: 17px;
+      animation: slide-up 700ms both;
+    }
+
+    .card:nth-child(1) { animation-delay: 180ms; }
+    .card:nth-child(2) { animation-delay: 260ms; }
+    .card:nth-child(3) { animation-delay: 340ms; }
+    .card:nth-child(4) { animation-delay: 420ms; }
+
+    .card h2 {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.04rem;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration-color: rgba(84, 239, 255, 0.48);
+      text-underline-offset: 4px;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    footer {
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    /* Reveal content on scroll only when scripting and motion are available. */
+    .js-motion .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .js-motion .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes orb-drift {
+      from { transform: translate3d(-4%, -2%, 0) scale(0.92); }
+      to { transform: translate3d(9%, 8%, 0) scale(1.12); }
+    }
+
+    @keyframes ring-spin { to { transform: rotate(360deg); } }
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typing { to { width: 23ch; } }
+    @keyframes caret-blink { 50% { border-color: transparent; } }
+
+    @media (max-width: 560px) {
+      .site-header { padding: 12px 18px; }
+      .brand { font-size: 0.72rem; }
+      .theme-toggle { min-height: 40px; padding: 7px 11px; }
+      main { width: min(100% - 28px, 920px); margin-top: 34px; }
+      .grid { grid-template-columns: 1fr; gap: 13px; }
+      .card { min-height: auto; padding: 19px; }
+      .hero { border-radius: 20px; }
+      body::before, body::after { width: 82vw; filter: blur(72px); }
+    }
+
+    /* Reduced-motion users get a static background and no entrance effects. */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .typing-text {
+        width: auto;
+        border-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orb" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">WebPro <span>&middot;</span> Week 9</div>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
+      <span class="theme-icon" aria-hidden="true">☼</span>
+      <span class="theme-label">Light mode</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="profile-title">
+      <!-- EDIT: your initials -->
+      <div class="avatar" aria-hidden="true">OA</div>
+      <!-- EDIT: your name -->
+      <h1 id="profile-title">Hello, I'm Ochilov Akhmadjon</h1>
+      <!-- EDIT: what you are -->
+      <p class="subtitle" aria-label="Web Programming Student"><span class="typing-text" aria-hidden="true">Web Programming Student</span></p>
+      <!-- EDIT: date -->
+      <p class="date">Date: November 5, 2026</p>
+    </section>
+
+    <section class="grid" aria-label="Course and contact information">
+      <div class="card reveal">
+        <h2>Course</h2>
+        <p>Web Programming (WebPro)</p>
+      </div>
+      <div class="card reveal">
+        <h2>Assignment</h2>
+        <p>Week 9</p>
+      </div>
+      <div class="card reveal">
+        <h2>GitHub</h2>
+        <p><a href="https://github.com/ahmad02072006" target="_blank" rel="noopener">ahmad02072006</a></p>
+      </div>
+      <div class="card reveal">
+        <h2>Email</h2>
+        <!-- EDIT: your real email -->
+        <p>ochilovaxmadjon298@gmail.com</p>
+      </div>
+      <!-- To add more info, copy one card block above and change the text -->
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Ochilov Akhmadjon</footer>
+
+  <script>
+    /* Theme toggle updates the CSS palette without needing a library. */
+    const themeButton = document.querySelector(".theme-toggle");
+    const themeLabel = document.querySelector(".theme-label");
+    const themeIcon = document.querySelector(".theme-icon");
+
+    themeButton.addEventListener("click", () => {
+      const isLight = document.documentElement.dataset.theme !== "light";
+      document.documentElement.dataset.theme = isLight ? "light" : "dark";
+      themeButton.setAttribute("aria-pressed", String(isLight));
+      themeButton.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
+      themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+      themeIcon.textContent = isLight ? "☾" : "☼";
+      drawParticles();
+    });
+
+    /* Fade cards into view as they scroll into the viewport. */
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealCards = document.querySelectorAll(".reveal");
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      document.body.classList.add("js-motion");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealCards.forEach((card) => revealObserver.observe(card));
+    }
+
+    /* Subtle pointer tilt is limited to fine pointers and disabled for reduced motion. */
+    if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.querySelectorAll(".hero, .card").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const bounds = card.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${-y * 3}deg) rotateY(${x * 3}deg) translateY(-3px)`;
+        });
+        card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      });
+    }
+
+    /* Lightweight canvas network: capped particle count and pixel ratio keep it efficient. */
+    const canvas = document.querySelector("#particle-canvas");
+    const context = canvas.getContext("2d");
+    const pointer = { x: -1000, y: -1000 };
+    let particles = [];
+    let frameId;
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    function resizeCanvas() {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvasWidth = window.innerWidth;
+      canvasHeight = window.innerHeight;
+      canvas.width = Math.round(canvasWidth * pixelRatio);
+      canvas.height = Math.round(canvasHeight * pixelRatio);
+      canvas.style.width = `${canvasWidth}px`;
+      canvas.style.height = `${canvasHeight}px`;
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const count = reduceMotion ? 0 : Math.min(64, Math.floor((canvasWidth * canvasHeight) / 22000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvasWidth,
+        y: Math.random() * canvasHeight,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22
+      }));
+      drawParticles();
+      if (!reduceMotion) animateParticles();
+    }
+
+    function drawParticles() {
+      context.clearRect(0, 0, canvasWidth, canvasHeight);
+      const styles = getComputedStyle(document.documentElement);
+      const cyan = styles.getPropertyValue("--cyan").trim();
+      const blue = styles.getPropertyValue("--blue").trim();
+      const connectionDistance = 135;
+
+      particles.forEach((particle, index) => {
+        const dx = pointer.x - particle.x;
+        const dy = pointer.y - particle.y;
+        const distanceToPointer = Math.hypot(dx, dy);
+        if (!reduceMotion && distanceToPointer < 130 && distanceToPointer > 0) {
+          particle.vx += (dx / distanceToPointer) * 0.0015;
+          particle.vy += (dy / distanceToPointer) * 0.0015;
+        }
+
+        context.beginPath();
+        context.arc(particle.x, particle.y, 1.5, 0, Math.PI * 2);
+        context.fillStyle = cyan;
+        context.globalAlpha = 0.55;
+        context.fill();
+
+        for (let otherIndex = index + 1; otherIndex < particles.length; otherIndex += 1) {
+          const other = particles[otherIndex];
+          const distance = Math.hypot(particle.x - other.x, particle.y - other.y);
+          if (distance < connectionDistance) {
+            context.beginPath();
+            context.moveTo(particle.x, particle.y);
+            context.lineTo(other.x, other.y);
+            context.strokeStyle = blue;
+            context.globalAlpha = (1 - distance / connectionDistance) * 0.2;
+            context.lineWidth = 0.7;
+            context.stroke();
+          }
+        }
+      });
+      context.globalAlpha = 1;
+    }
+
+    function animateParticles() {
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        particles.forEach((particle) => {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vx *= 0.995;
+          particle.vy *= 0.995;
+          if (particle.x < 0 || particle.x > canvasWidth) particle.vx *= -1;
+          if (particle.y < 0 || particle.y > canvasHeight) particle.vy *= -1;
+        });
+        drawParticles();
+        animateParticles();
+      });
+    }
+
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    window.addEventListener("pointermove", (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+    }, { passive: true });
+    window.addEventListener("pointerleave", () => {
+      pointer.x = -1000;
+      pointer.y = -1000;
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frameId);
+      } else if (!reduceMotion) {
+        animateParticles();
+      }
+    });
+
+    resizeCanvas();
+  </script>
+</body>
+</html>
