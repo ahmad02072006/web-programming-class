@@ -2,6 +2,7 @@ name: Deploy to Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
@@ -11,12 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm ci
-      - name: Build embedded week projects
+      - name: Build embedded week projects (only those with source)
         run: |
           for project in \
             public/week-10-2/portfolio-main \
@@ -26,16 +25,15 @@ jobs:
             public/week-11-2/week11-react \
             public/week-12-1/week12-react
           do
-            npm --prefix "$project" ci
-            npm --prefix "$project" run build -- --base=./
+            if [ -f "$project/package.json" ] && [ -f "$project/package-lock.json" ]; then
+              echo "Building $project"
+              npm --prefix "$project" ci
+              npm --prefix "$project" run build -- --base=./
+              rm -rf "$project/node_modules"
+            else
+              echo "Skipping $project (no source/lockfile, using committed dist)"
+            fi
           done
-          rm -rf \
-            public/week-10-2/portfolio-main/node_modules \
-            public/week-11-1/course-catalog-app/node_modules \
-            public/week-11-1/portfolio-gallery/node_modules \
-            public/week-11-1/task11/node_modules \
-            public/week-11-2/week11-react/node_modules \
-            public/week-12-1/week12-react/node_modules
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
