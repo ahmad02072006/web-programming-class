@@ -201,7 +201,7 @@ export const weeks = [
     links: [
       {
         label: "React Forms & Controlled Components",
-        url: "https://ahmad02072006.github.io/web-programming-class/Web%20week%2013_1/index.html",
+        url: "https://ahmad02072006.github.io/web-programming-class/week-13-1/",
       },
     ],
   },
