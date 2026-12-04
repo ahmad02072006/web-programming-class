@@ -22,7 +22,7 @@ export default function WeekPage() {
   const copyTimer = useRef(null);
   const projectUrl = week ? getProjectUrl(week.links[0].href) : "";
   const weekNumber = week ? getWeekPosition(week) : 0;
-  const progress = Math.min(100, Math.round((weekNumber / 13) * 100));
+  const progress = Math.min(100, Math.round((weekNumber / 14) * 100));
   const previousWeek = weekIndex > 0 ? weeks[weekIndex - 1] : null;
   const nextWeek = weekIndex >= 0 && weekIndex < weeks.length - 1 ? weeks[weekIndex + 1] : null;
 
@@ -86,7 +86,7 @@ export default function WeekPage() {
           <div className="week-progress">
             <div className="week-progress-label">
               <span>Course progress</span>
-              <span>{weekNumber} of 13 weeks</span>
+              <span>{weekNumber} of 14 weeks</span>
             </div>
             <progress value={progress} max="100" aria-label={`Course progress: ${progress}%`} />
           </div>

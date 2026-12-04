@@ -200,6 +200,17 @@ export const weeks = [
     code: '<Routes>\n  <Route path="/projects/:id" element={<ProjectDetail />} />\n</Routes>',
     links: [{ label: "React Router & Navigation tasks", href: "week13_2/index.html" }],
     openDirectly: true
+  },
+  {
+    id: "week-14-1",
+    number: "Week 14_1",
+    title: "API Integration with React",
+    description: "Explore a GitHub-powered portfolio, API integration demos, and a practice sprint on REST and reusable data fetching.",
+    category: "React",
+    tags: ["React", "API", "Fetch"],
+    learned: ["Handle loading, error, and data states", "Check response status and clean up stale requests", "Reuse data fetching with a useFetch hook"],
+    code: 'const { data, loading, error } = useFetch(url);',
+    links: [{ label: "API Integration tasks", href: "week-14-1/index.html" }]
   }
 ];
 

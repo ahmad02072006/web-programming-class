@@ -159,9 +159,25 @@ main { overflow: clip; }
 .results-count { margin: 0 0 14px; color: var(--muted); font-size: .79rem; }
 .week-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
 .week-card { position: relative; display: flex; min-height: 280px; flex-direction: column; padding: 21px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 5px 16px rgb(32 54 94 / 3%); transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background 200ms ease; }
+.week-card-api { background: linear-gradient(145deg, var(--surface), var(--surface-soft)); }
+.week-card-api::before { z-index: 1; background: linear-gradient(90deg, #40a5e8, #8b74e8, #f08eae); }
+.week-card-api .card-open { position: relative; z-index: 1; }
+.api-card-visual { position: absolute; top: 10px; right: 6px; display: grid; width: 112px; height: 112px; place-items: center; color: var(--blue); opacity: .8; }
+.api-card-core { z-index: 1; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgb(82 142 216 / 45%); border-radius: 13px; background: var(--surface); box-shadow: 0 5px 18px rgb(43 79 163 / 12%); font-family: "Space Grotesk", sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .04em; }
+.api-orbit { position: absolute; inset: 12px; border: 1px solid rgb(82 142 216 / 25%); border-radius: 50%; transform: rotate(-28deg) scaleY(.55); transition: transform 350ms ease, border-color 350ms ease; }
+.api-orbit-two { transform: rotate(38deg) scaleY(.55); }
+.api-node { position: absolute; width: 7px; height: 7px; border: 2px solid var(--surface); border-radius: 50%; background: #4a9de0; box-shadow: 0 0 0 1px rgb(74 157 224 / 30%); }
+.api-node-one { top: 22px; left: 29px; }
+.api-node-two { right: 20px; bottom: 32px; background: #9274de; }
+.api-node-three { bottom: 24px; left: 32px; background: #e48baa; }
+.week-card-api:hover .api-orbit-one { transform: rotate(-15deg) scaleY(.68); border-color: rgb(82 142 216 / 55%); }
+.week-card-api:hover .api-orbit-two { transform: rotate(24deg) scaleY(.68); border-color: rgb(146 116 222 / 55%); }
+.week-card-api .week-number, .week-card-api .card-title { position: relative; z-index: 1; }
+.week-card-api .card-title { max-width: calc(100% - 62px); }
+.week-card-api .card-description { max-width: calc(100% - 96px); }
 .week-card::before { position: absolute; top: 0; left: 21px; width: 36px; height: 3px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, var(--blue), #8cbcff); content: ""; }
 .week-card:hover { transform: translateY(-5px); border-color: rgb(81 127 203 / 40%); box-shadow: 0 17px 38px rgb(43 79 163 / 12%); }
-.card-open { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.card-open { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; text-decoration: none; }
 .week-number { margin: 6px 0 11px; color: var(--blue); font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
 :root[data-theme="dark"] .week-number { color: #91b9ff; }
 .card-title { font-family: "Space Grotesk", sans-serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.3; }

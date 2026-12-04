@@ -6,18 +6,29 @@ import { getProjectUrl } from "../data/weeks.js";
 export default function WeekCard({ week, index }) {
   const cardRef = useReveal();
   const projectUrl = getProjectUrl(week.links[0].href);
+  const isApiWeek = week.id === "week-14-1";
   const CardLink = week.openDirectly ? "a" : Link;
   const cardLinkProps = week.openDirectly
     ? { href: projectUrl }
     : { to: `/week/${week.id.replace(/^week-/, "")}` };
 
   return (
-    <article className="week-card reveal" ref={cardRef} style={{ "--card-index": index }}>
+    <article className={`week-card reveal${isApiWeek ? " week-card-api" : ""}`} ref={cardRef} style={{ "--card-index": index }}>
       <CardLink
         className="card-open"
         {...cardLinkProps}
         aria-label={`Open ${week.number}: ${week.title}`}
       >
+        {isApiWeek && (
+          <span className="api-card-visual" aria-hidden="true">
+            <span className="api-orbit api-orbit-one" />
+            <span className="api-orbit api-orbit-two" />
+            <span className="api-card-core">API</span>
+            <span className="api-node api-node-one" />
+            <span className="api-node api-node-two" />
+            <span className="api-node api-node-three" />
+          </span>
+        )}
         <span className="week-number">{week.number}</span>
         <span className="card-title">{week.title}</span>
         <span className="card-description">{week.description}</span>
