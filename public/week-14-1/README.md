@@ -7,12 +7,13 @@
 | `task3-live-lab.html` | API integration demos 01-10; demos 11-12 link to the portfolio and show the `useFetch` source |
 | `task4-sprint-quiz.html` | 12 practice questions, mastery mode, and 8 slide quizzes; this is not the official Sprint Quiz |
 | `task5-study-guide.html` | Study Guide Exercises 1-4, with explanations, interactive demos, and saved completion progress |
+| `task6-repo-explorer.html` | Video lecture's GitHub Repository Explorer practice challenge: search a username and explore recent repositories |
 
 The portfolio uses React Router with `HashRouter`, `Routes`, `Link`, and `useParams`, so project routes work on GitHub Pages. Its reusable `useFetch` hook handles loading, error, and data states and aborts stale requests.
 
 ## Still not included
 
-- Practice Challenge (slide 39 refers to “page13”)
+- Original slide 39 Practice Challenge (“page13”)
 - Weekly Quiz Google Form submission; submit it yourself
 
 These were not completed because their pages could not be opened while the project was built.

@@ -28,6 +28,9 @@ const TASKS = [
   { n: 5, file: 'task5-study-guide', nav: 'Study Guide', icon: '05', title: 'Study Guide · Exercises 1-4', eyebrow: 'Task 05 · Study guide',
     desc: 'Work through Study Guide Exercises 1-4 with explanations, interactive demos, and saved progress.',
     badges: ['Exercises 1-4', 'saved progress'], hot: 'study guide' },
+  { n: 6, file: 'task6-repo-explorer', nav: 'Repo Explorer', icon: '06', title: 'GitHub Repository Explorer', eyebrow: 'Task 06 · Video lecture practice challenge',
+    desc: 'Search a GitHub username and explore their 10 most recently updated repositories.',
+    badges: ['useFetch', 'AbortController', 'res.ok', 'language filter'], hot: 'video lecture challenge', standalone: true },
 ];
 
 const nav = (active) => `
@@ -50,7 +53,7 @@ const head = (title) => `<!doctype html>
 <script src="assets/theme-toggle.js" defer></script>
 </head>`;
 
-for (const t of TASKS) {
+for (const t of TASKS.filter((task) => !task.standalone)) {
   writeFileSync(`${t.file}.html`, `${head(t.title)}
 <body>
 <div class="shell">${nav(t.n)}
@@ -98,7 +101,7 @@ writeFileSync('index.html', `${head('Week 14_1 — API Integration')}
 `);
 
 await build({
-  entryPoints: Object.fromEntries(TASKS.map((t) => [`task${t.n}`, `src/entries/task${t.n}.jsx`])),
+  entryPoints: Object.fromEntries(TASKS.filter((task) => !task.standalone).map((t) => [`task${t.n}`, `src/entries/task${t.n}.jsx`])),
   outdir: 'dist', bundle: true, minify: true, format: 'iife', target: 'es2020',
   loader: { '.jsx': 'jsx' }, plugins: [rawPlugin],
   define: { 'process.env.NODE_ENV': '"production"' },
