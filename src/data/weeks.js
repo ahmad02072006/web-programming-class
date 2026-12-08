@@ -211,6 +211,18 @@ export const weeks = [
     learned: ["Handle loading, error, and data states", "Check response status and clean up stale requests", "Reuse data fetching with a useFetch hook"],
     code: 'const { data, loading, error } = useFetch(url);',
     links: [{ label: "API Integration tasks", href: "week-14-1/index.html" }]
+  },
+  {
+    id: "week-14-2",
+    number: "Week 14_2",
+    title: "Node.js",
+    description: "Build a Node.js server, calculate grades, and practice file handling, modules, and Git.",
+    category: "HTML-CSS",
+    tags: ["Node.js", "Backend"],
+    learned: ["Create a local HTTP server", "Read files and work with modules", "Practice basic Node.js scripting"],
+    code: 'import { createServer } from "node:http";\n\ncreateServer((request, response) => {\n  response.end("Hello from Node.js");\n}).listen(3000);',
+    links: [{ label: "Node.js lab", href: "week14_2/index.html" }],
+    openDirectly: true
   }
 ];
 
