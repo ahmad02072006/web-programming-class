@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b4fa3">
+  <meta name="description" content="Fetch short advice notes and build a small history list.">
+  <title>Advice Notes | Week 6</title>
+  <link rel="stylesheet" href="../skip-link.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .lesson-main {
+      width: min(100% - 32px, 720px);
+      margin: 30px auto 72px;
+    }
+
+    .lesson-card {
+      padding: clamp(24px, 6vw, 44px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-card h1 {
+      margin: 0 0 10px;
+      color: var(--purple);
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .advice-note {
+      min-height: 128px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(140deg, #f7f7ff, #fff4f8);
+      color: var(--ink);
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 650;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .status {
+      min-height: 1.6em;
+      margin: 14px 0;
+      color: var(--muted);
+    }
+
+    .status.error {
+      color: #b42332;
+    }
+
+    .advice-button {
+      min-height: 48px;
+      padding: 0 22px;
+      cursor: pointer;
+    }
+
+    .advice-button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .history-heading {
+      margin: 30px 0 10px;
+      color: var(--purple);
+      font-size: 1.2rem;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .history-list li {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      .advice-button { width: 100%; }
+    }
+  </style>
+</head>
+<body class="portfolio-document">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portfolio-hero" aria-label="Course navigation">
+    <nav class="portfolio-nav" aria-label="Main navigation">
+      <a class="portfolio-brand" href="../index.html">Ochilov Akhmadjon</a>
+      <div class="portfolio-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#weeks">Weeks</a>
+        <a href="../Project%20Submission/index.html">Project Submission</a>
+        <a href="../index.html#about">About</a>
+      </div>
+      <a class="portfolio-cta" href="../index.html#weeks">All weeks</a>
+    </nav>
+    <a class="portfolio-back" href="../index.html#weeks">← Back to all weeks</a>
+  </header>
+
+  <main class="lesson-main" id="main-content" tabindex="-1">
+    <section class="lesson-card" aria-labelledby="page-title">
+      <h1 id="page-title">A small note for today</h1>
+      <p class="intro">Ask the Advice Slip API for a fresh thought. Each successful result joins your short visit history.</p>
+
+      <div class="advice-note" id="advice" aria-live="polite">
+        Press the button when you are ready for a note.
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <button class="advice-button" id="advice-button" type="button">Get another note</button>
+
+      <h2 class="history-heading">Recent notes</h2>
+      <ol class="history-list" id="advice-history" aria-live="polite"></ol>
+    </section>
+  </main>
+
+  <script>
+    const adviceButton = document.querySelector('#advice-button');
+    const adviceMessage = document.querySelector('#advice');
+    const statusMessage = document.querySelector('#status');
+    const adviceHistory = document.querySelector('#advice-history');
+    let recentAdvice = [];
+
+    async function getAdvice() {
+      statusMessage.className = 'status';
+      statusMessage.textContent = 'Finding a note...';
+      adviceButton.disabled = true;
+
+      try {
+        // Add a changing query value so the browser asks for a fresh response.
+        const url = `https://api.adviceslip.com/advice?visit=${Date.now()}`;
+
+        // Wait for the API response, then check whether the request succeeded.
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`The advice service replied with status ${response.status}.`);
+        }
+
+        // Turn the JSON text into an object and make sure it contains advice.
+        const data = await response.json();
+        const advice = data.slip?.advice?.trim();
+        if (!advice) {
+          throw new Error('The service did not return an advice note.');
+        }
+
+        // Show the new note and remember it in this page's short history.
+        adviceMessage.textContent = advice;
+        recentAdvice = [advice, ...recentAdvice].slice(0, 5);
+        renderHistory();
+        statusMessage.textContent = '';
+      } catch (error) {
+        // Keep the explanation friendly and visible if the network or API fails.
+        statusMessage.className = 'status error';
+        statusMessage.textContent = `We couldn't get a note just now. ${error.message}`;
+      } finally {
+        // Let the visitor try again after either a success or a failure.
+        adviceButton.disabled = false;
+      }
+    }
+
+    function renderHistory() {
+      adviceHistory.replaceChildren();
+      recentAdvice.forEach((note) => {
+        const item = document.createElement('li');
+        item.textContent = note;
+        adviceHistory.append(item);
+      });
+    }
+
+    adviceButton.addEventListener('click', getAdvice);
+  </script>
+</body>
+</html>
