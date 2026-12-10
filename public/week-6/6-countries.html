@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b4fa3">
+  <title>Country Snapshot | Week 6</title>
+  <link rel="stylesheet" href="../skip-link.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="api-lessons.css">
+</head>
+<body class="portfolio-document">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portfolio-hero" aria-label="Course navigation">
+    <nav class="portfolio-nav" aria-label="Main navigation">
+      <a class="portfolio-brand" href="../index.html">Ochilov Akhmadjon</a>
+      <div class="portfolio-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#weeks">Weeks</a>
+        <a href="../Project%20Submission/index.html">Project Submission</a>
+        <a href="../index.html#about">About</a>
+      </div>
+      <a class="portfolio-cta" href="../index.html#weeks">All weeks</a>
+    </nav>
+    <a class="portfolio-back" href="../index.html#weeks">← Back to all weeks</a>
+  </header>
+
+  <main class="api-main" id="main-content" tabindex="-1">
+    <section class="api-card" aria-labelledby="page-title">
+      <h1 id="page-title">Country Snapshot</h1>
+      <p class="api-intro">Search the country directory to see flags, capitals, population, and region.</p>
+      <form class="api-form" id="search-form">
+        <div class="api-field">
+          <label for="country-name">Country name</label>
+          <input id="country-name" name="country" value="korea" autocomplete="off" required>
+        </div>
+        <button class="api-button" id="load-button" type="submit">Find countries</button>
+      </form>
+      <p class="api-status" id="status" role="status" aria-live="polite"></p>
+      <div class="api-spinner" id="spinner" aria-hidden="true" hidden></div>
+      <section class="api-results" id="results" aria-label="Country results" aria-live="polite"></section>
+    </section>
+  </main>
+  <nav class="task-pager" aria-label="Previous and next task">
+    <a href="5-pokemon.html">← Previous task</a>
+    <a href="1-joke-fetcher.html">Next task →</a>
+  </nav>
+
+  <script>
+    const searchForm = document.querySelector('#search-form');
+    const countryInput = document.querySelector('#country-name');
+    const loadButton = document.querySelector('#load-button');
+    const statusMessage = document.querySelector('#status');
+    const spinner = document.querySelector('#spinner');
+    const results = document.querySelector('#results');
+
+    function showSpinner() {
+      // Show progress and stop a second search from starting at the same time.
+      statusMessage.className = 'api-status';
+      statusMessage.textContent = 'Searching the country directory...';
+      spinner.hidden = false;
+      loadButton.disabled = true;
+    }
+
+    function showError(message) {
+      // Put the explanation in a live region and clear results for the old search.
+      statusMessage.className = 'api-status is-error';
+      statusMessage.textContent = message;
+      results.replaceChildren();
+    }
+
+    function hideSpinner() {
+      // Hide the loading indicator after the request is done.
+      spinner.hidden = true;
+    }
+
+    async function loadData() {
+      const query = countryInput.value.trim();
+      if (!query) {
+        showError('Type a country name to search.');
+        return;
+      }
+
+      showSpinner();
+
+      try {
+        const url = `https://restcountries.com/v3.1/name/${encodeURIComponent(query)}?fields=name,capital,region,population,flags`;
+        // The first await waits for REST Countries to reply with an HTTP response.
+        const res = await fetch(url);
+        // REST Countries uses 404 when no country name matches the search.
+        if (res.status === 404) throw new Error(`No country matched "${query}". Try another name.`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        // The second await reads and parses the JSON country records.
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          showError('No matching countries were returned. Try another search.');
+          return;
+        }
+
+        render(data);
+        statusMessage.textContent = `${data.length} country result(s) found.`;
+      } catch (err) {
+        showError(err.message.startsWith('No country')
+          ? err.message
+          : `Country information could not be loaded. ${err.message}`);
+      } finally {
+        // finally restores the button and spinner on both success and error paths.
+        hideSpinner();
+        loadButton.disabled = false;
+      }
+    }
+
+    function render(countries) {
+      results.replaceChildren();
+
+      countries.forEach((country) => {
+        const card = document.createElement('article');
+        card.className = 'api-result-card';
+
+        if (country.flags?.svg || country.flags?.png) {
+          const flag = document.createElement('img');
+          flag.className = 'api-flag';
+          flag.src = country.flags.svg || country.flags.png;
+          flag.alt = country.flags.alt || `Flag of ${country.name.common}`;
+          flag.width = 88;
+          flag.height = 60;
+          card.append(flag);
+        }
+
+        const heading = document.createElement('h2');
+        heading.textContent = country.name.common;
+
+        const capital = document.createElement('p');
+        capital.textContent = `Capital: ${country.capital?.[0] || 'Not listed'}`;
+
+        const population = document.createElement('p');
+        population.textContent = `Population: ${Number(country.population).toLocaleString()}`;
+
+        const region = document.createElement('p');
+        region.textContent = `Region: ${country.region || 'Not listed'}`;
+
+        card.append(heading, capital, population, region);
+        results.append(card);
+      });
+    }
+
+    searchForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      loadData();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

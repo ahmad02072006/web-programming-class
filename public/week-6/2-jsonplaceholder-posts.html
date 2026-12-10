@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b4fa3">
+  <title>Post Shelf | Week 6</title>
+  <link rel="stylesheet" href="../skip-link.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="api-lessons.css">
+</head>
+<body class="portfolio-document">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="portfolio-hero" aria-label="Course navigation">
+    <nav class="portfolio-nav" aria-label="Main navigation">
+      <a class="portfolio-brand" href="../index.html">Ochilov Akhmadjon</a>
+      <div class="portfolio-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#weeks">Weeks</a>
+        <a href="../Project%20Submission/index.html">Project Submission</a>
+        <a href="../index.html#about">About</a>
+      </div>
+      <a class="portfolio-cta" href="../index.html#weeks">All weeks</a>
+    </nav>
+    <a class="portfolio-back" href="../index.html#weeks">← Back to all weeks</a>
+  </header>
+
+  <main class="api-main" id="main-content" tabindex="-1">
+    <section class="api-card" aria-labelledby="page-title">
+      <h1 id="page-title">Post Shelf</h1>
+      <p class="api-intro">Load small batches of sample posts from JSONPlaceholder and read them as cards.</p>
+      <button class="api-button" id="load-button" type="button">Load posts</button>
+      <p class="api-status" id="status" role="status" aria-live="polite"></p>
+      <div class="api-spinner" id="spinner" aria-hidden="true" hidden></div>
+      <section class="api-results" id="results" aria-label="Loaded posts" aria-live="polite"></section>
+    </section>
+  </main>
+  <nav class="task-pager" aria-label="Previous and next task">
+    <a href="1-joke-fetcher.html">← Previous task</a>
+    <a href="3-seoul-weather.html">Next task →</a>
+  </nav>
+
+  <script>
+    const loadButton = document.querySelector('#load-button');
+    const statusMessage = document.querySelector('#status');
+    const spinner = document.querySelector('#spinner');
+    const results = document.querySelector('#results');
+    const postsPerPage = 6;
+    let nextStart = 0;
+
+    function showSpinner() {
+      // Tell the visitor what is happening and prevent overlapping requests.
+      statusMessage.className = 'api-status';
+      statusMessage.textContent = 'Loading posts...';
+      spinner.hidden = false;
+      loadButton.disabled = true;
+    }
+
+    function showError(message) {
+      // Keep errors in the live status area so assistive technology can announce them.
+      statusMessage.className = 'api-status is-error';
+      statusMessage.textContent = message;
+    }
+
+    function hideSpinner() {
+      // Stop the animation after the request finishes.
+      spinner.hidden = true;
+    }
+
+    async function loadData() {
+      showSpinner();
+
+      try {
+        const url = `https://jsonplaceholder.typicode.com/posts?_start=${nextStart}&_limit=${postsPerPage}`;
+        // The first await waits for JSONPlaceholder to send its HTTP response.
+        const res = await fetch(url);
+        // fetch does not reject for 404 or 500, so check the HTTP status ourselves.
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        // The second await reads the response body and turns its JSON text into data.
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error('The post list was not in the expected format.');
+        if (data.length === 0) {
+          showError('There are no more posts to load.');
+          return;
+        }
+
+        render(data);
+        nextStart += data.length;
+        statusMessage.textContent = `Showing ${nextStart} sample posts.`;
+      } catch (err) {
+        showError(`Posts could not be loaded. ${err.message}`);
+      } finally {
+        // finally runs after success or failure, so the button is always usable again.
+        hideSpinner();
+        loadButton.disabled = false;
+      }
+    }
+
+    function render(posts) {
+      posts.forEach((post) => {
+        const card = document.createElement('article');
+        card.className = 'api-result-card';
+
+        const heading = document.createElement('h2');
+        heading.textContent = post.title;
+
+        const body = document.createElement('p');
+        body.textContent = post.body;
+
+        card.append(heading, body);
+        results.append(card);
+      });
+    }
+
+    loadButton.addEventListener('click', loadData);
+  </script>
+</body>
+</html>
