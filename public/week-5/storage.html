@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b4fa3">
+  <meta name="description" content="Practice saving and loading your name and favorite color with browser localStorage.">
+  <title>Save Your Details | Week 5</title>
+  <link rel="stylesheet" href="../skip-link.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --lesson-card: #fff;
+      --lesson-line: #e4e3ef;
+      --lesson-note: #f2f4fc;
+    }
+
+    .portfolio-document {
+      min-height: 100vh;
+      padding: 28px 20px 72px;
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(192, 69, 122, 0.1), transparent 28rem),
+        radial-gradient(ellipse at 92% 78%, rgba(43, 79, 163, 0.12), transparent 30rem),
+        var(--paper);
+    }
+
+    .lesson-shell {
+      width: min(100%, 700px);
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      margin-bottom: 22px;
+      padding: 8px 15px;
+      border: 1px solid var(--lesson-line);
+      border-radius: 999px;
+      background: var(--lesson-card);
+      color: var(--purple);
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-card {
+      padding: clamp(24px, 6vw, 46px);
+      border: 1px solid var(--lesson-line);
+      border-radius: 24px;
+      background: var(--lesson-card);
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-label {
+      margin: 0 0 12px;
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .lesson-card h1 {
+      margin: 0 0 12px;
+      color: var(--purple);
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      letter-spacing: -0.045em;
+    }
+
+    .lesson-intro {
+      margin: 0 0 26px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .color-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: 14px;
+      padding: 20px;
+      border: 1px solid var(--lesson-line);
+      border-radius: 18px;
+      background: var(--lesson-note);
+    }
+
+    .name-field,
+    .form-actions {
+      grid-column: 1 / -1;
+    }
+
+    .color-field label,
+    .name-field label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .color-field input,
+    .name-field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 12px;
+      border: 1px solid var(--lesson-line);
+      border-radius: 12px;
+      background: var(--lesson-card);
+      color: var(--ink);
+    }
+
+    .color-field input {
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .save-button {
+      flex: 1 1 180px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(110deg, var(--blue), var(--purple) 65%, var(--pink));
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .save-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(43, 79, 163, 0.24);
+    }
+
+    .clear-button {
+      flex: 1 1 180px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid var(--lesson-line);
+      border-radius: 999px;
+      background: var(--lesson-card);
+      color: var(--ink);
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .clear-button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .saved-color {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 72px;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border: 1px solid var(--lesson-line);
+      border-radius: 16px;
+      background: var(--lesson-card);
+    }
+
+    .color-swatch {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(32, 35, 59, 0.15);
+      border-radius: 13px;
+      background: var(--saved-color, transparent);
+    }
+
+    .saved-copy {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .saved-copy strong {
+      color: var(--ink);
+    }
+
+    .saved-details {
+      margin: 12px 0 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .storage-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 520px) {
+      .portfolio-document { padding: 18px 14px 48px; }
+      .color-form { grid-template-columns: 1fr; }
+      .color-field,
+      .name-field,
+      .form-actions { grid-column: 1; }
+      .form-actions { flex-direction: column; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --ink: #f2f3ff;
+        --muted: #bec3dd;
+        --paper: #17192a;
+        --purple: #c3b9ff;
+        --pink: #ff9ac1;
+        --line: #393c59;
+        --lesson-card: #22243a;
+        --lesson-line: #41445f;
+        --lesson-note: #292c45;
+        --shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
+      }
+
+      .portfolio-document {
+        background:
+          radial-gradient(ellipse at 10% 12%, rgba(192, 69, 122, 0.12), transparent 28rem),
+          radial-gradient(ellipse at 92% 78%, rgba(43, 79, 163, 0.2), transparent 30rem),
+          var(--paper);
+      }
+
+      .color-field input { color-scheme: dark; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="portfolio-document">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main class="lesson-shell" id="main-content" tabindex="-1">
+    <a class="back-link" href="index.html">← Back to Week 5</a>
+    <article class="lesson-card">
+      <p class="lesson-label">Week 5 · Browser storage</p>
+      <h1>Save your details</h1>
+      <p class="lesson-intro">
+        Add your name and choose a color. The browser keeps both on this device, so they
+        will still be here if you come back or reload the page.
+      </p>
+
+      <form class="color-form" id="color-form">
+        <div class="name-field">
+          <label for="visitor-name">Your name</label>
+          <input id="visitor-name" name="visitor-name" type="text" autocomplete="name" placeholder="e.g. Alex" required>
+        </div>
+        <div class="color-field">
+          <label for="favorite-color">Choose your color</label>
+          <input id="favorite-color" name="favorite-color" type="color" value="#2b4fa3">
+        </div>
+        <div class="form-actions">
+          <button class="save-button" type="submit">Save my details</button>
+          <button class="clear-button" id="clear-data" type="button">Clear saved data</button>
+        </div>
+      </form>
+
+      <div class="saved-color" aria-live="polite">
+        <span class="color-swatch" id="color-swatch" aria-hidden="true"></span>
+        <p class="saved-copy" id="status">No details saved yet. Add your name and a color above.</p>
+      </div>
+      <p class="saved-details" id="saved-details"></p>
+      <p class="storage-note">
+        This demo uses <code>localStorage</code> to keep your name and color in this browser,
+        even after you leave the page.
+      </p>
+    </article>
+  </main>
+  <script>
+    // Keep references to the form controls, status messages, and storage keys in variables.
+    const colorForm = document.querySelector('#color-form');
+    const nameInput = document.querySelector('#visitor-name');
+    const colorInput = document.querySelector('#favorite-color');
+    const colorSwatch = document.querySelector('#color-swatch');
+    const statusMessage = document.querySelector('#status');
+    const savedDetails = document.querySelector('#saved-details');
+    const clearButton = document.querySelector('#clear-data');
+    const colorStorageKey = 'week5-favorite-color';
+    const nameStorageKey = 'week5-visitor-name';
+
+    function showSavedDetails(name, color) {
+      // Update the form and page so the saved name and color are visible.
+      nameInput.value = name;
+      colorInput.value = color;
+      colorSwatch.style.setProperty('--saved-color', color);
+      savedDetails.textContent = `Name: ${name} · Color: ${color}`;
+    }
+
+    try {
+      // Read the previous name and color when the page opens.
+      const savedColor = localStorage.getItem(colorStorageKey);
+      const savedName = localStorage.getItem(nameStorageKey);
+      if (savedColor && /^#[\da-f]{6}$/i.test(savedColor)) {
+        showSavedDetails(savedName || '', savedColor);
+        statusMessage.textContent = savedName
+          ? `Welcome back, ${savedName}!`
+          : 'Your saved color is ready.';
+      }
+    } catch (error) {
+      statusMessage.textContent = 'Browser storage is unavailable, so saved details cannot be loaded.';
+    }
+
+    colorForm.addEventListener('submit', (event) => {
+      // Stop the form from navigating away so this page can save the values.
+      event.preventDefault();
+      const chosenName = nameInput.value.trim();
+      const chosenColor = colorInput.value;
+
+      if (!chosenName) {
+        statusMessage.textContent = 'Please enter your name before saving.';
+        nameInput.focus();
+        return;
+      }
+
+      try {
+        // Save both values so they can be restored the next time this page opens.
+        localStorage.setItem(colorStorageKey, chosenColor);
+        localStorage.setItem(nameStorageKey, chosenName);
+        showSavedDetails(chosenName, chosenColor);
+        statusMessage.textContent = 'Saved!';
+      } catch (error) {
+        statusMessage.textContent = 'Browser storage is unavailable, so your details could not be saved.';
+      }
+    });
+
+    clearButton.addEventListener('click', () => {
+      try {
+        // Remove both stored values and reset the demo to its starting state.
+        localStorage.removeItem(colorStorageKey);
+        localStorage.removeItem(nameStorageKey);
+        nameInput.value = '';
+        colorInput.value = '#2b4fa3';
+        colorSwatch.style.removeProperty('--saved-color');
+        savedDetails.textContent = '';
+        statusMessage.textContent = 'Saved data cleared.';
+      } catch (error) {
+        statusMessage.textContent = 'Browser storage is unavailable, so saved data could not be cleared.';
+      }
+    });
+  </script>
+</body>
+</html>
